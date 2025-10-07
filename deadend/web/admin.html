@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Back-Office deadend. - Administration</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbit:opsz,wght@500..1000,400..900&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Admin Login Screen (shown for non-authenticated users) -->
+    <div id="admin-login" class="admin-login-container">
+        <div class="admin-login-content">
+            <div class="admin-login-header">
+                <div class="admin-login-icon">🔐</div>
+                <h1>Accès Back-Office</h1>
+                <p>Interface d'administration <span class="orbit">dead<span class="acsent">end</span>.</span></p>
+            </div>
+
+            <form id="admin-login-form" class="admin-form">
+                <div class="form-group">
+                    <label for="admin-email">Email Administrateur</label>
+                    <input type="email" id="admin-email" placeholder="admin@deadend.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Mot de passe</label>
+                    <input type="password" id="admin-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-large">
+                    🔑 Accéder au Back-Office
+                </button>
+            </form>
+
+            <div class="admin-login-footer">
+                <p>🔒 Accès réservé aux administrateurs uniquement</p>
+                <a href="index.html" class="btn btn-secondary">← Retour au site</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Interface (shown only for authenticated admin users) -->
+    <div id="admin-interface" style="display: none;">
+        <header>
+            <nav>
+                <a href="index.html" class="logo">dead<span class="acsent">end.</span></a>
+                <ul>
+                    <li><a href="index.html">Accueil</a></li>
+                    <li><a href="#" class="active">🔧 Back-Office</a></li>
+                    <li><button id="logout-btn" class="btn btn-secondary">Déconnexion</button></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="admin-container">
+            <div class="admin-header">
+                <h1 class="admin-title">🔧 Back-Office <span class="orbit">dead<span class="acsent">end</span>.</span></h1>
+                <div class="admin-info">
+                    <span class="admin-badge">Administrateur Connecté</span>
+                    <button class="btn btn-primary" id="new-ad-btn">Nouvelle annonce</button>
+                </div>
+            </div>
+
+            <!-- System Status -->
+            <div class="system-status" id="system-status">
+                <div class="status-item">
+                    <span class="status-label">Serveur:</span>
+                    <span class="status-value" id="server-status">🟢 En ligne</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Base de données:</span>
+                    <span class="status-value" id="db-status">🟢 Connectée</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Dernière activité:</span>
+                    <span class="status-value" id="last-activity">Maintenant</span>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs" style="margin-bottom: 2rem;">
+                <button class="tab-btn active" data-tab="ads">📋 Annonces</button>
+                <button class="tab-btn" data-tab="applications">📝 Candidatures</button>
+                <button class="tab-btn" data-tab="users">👥 Utilisateurs</button>
+                <button class="tab-btn" data-tab="companies">🏢 Entreprises</button>
+                <button class="tab-btn" data-tab="logs">📜 Logs Système</button>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters" id="filters-container">
+                <!-- Filters will be populated by JavaScript -->
+            </div>
+
+            <!-- Content -->
+            <div class="tab-content" id="tab-content">
+                <div class="spinner" id="admin-loading"></div>
+            </div>
+
+            <div class="pagination" id="admin-pagination"></div>
+        </main>
+
+        <!-- Ad Form Modal -->
+        <div class="apply-form-container" id="ad-form-container">
+            <div class="apply-form">
+                <h2 id="form-title">Nouvelle annonce</h2>
+                <form id="ad-form">
+                    <div class="form-group">
+                        <label for="ad-company">Entreprise</label>
+                        <select id="ad-company" required>
+                            <option value="">Sélectionner une entreprise</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ad-title">Titre du poste</label>
+                        <input type="text" id="ad-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ad-short-desc">Description courte</label>
+                        <textarea id="ad-short-desc" required maxlength="200"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="ad-full-desc">Description complète</label>
+                        <textarea id="ad-full-desc" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="ad-wage">Salaire (€)</label>
+                        <input type="number" id="ad-wage" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="ad-location">Lieu</label>
+                        <input type="text" id="ad-location" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ad-working-time">Temps de travail</label>
+                        <input type="text" id="ad-working-time" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-ad">Annuler</button>
+                        <button type="submit" class="btn btn-primary" id="submit-ad">Créer</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

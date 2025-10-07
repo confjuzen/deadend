@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium - deadend.</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbit:wght@400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="premium-page">
+    <header>
+        <nav>
+            <a href="index.html" class="logo">dead<span class="acsent">end</span>.</a>
+            <ul>
+                <li><a href="companies.html">Entreprises</a></li>
+                <li><a href="about.html">À propos</a></li>
+                <li><a href="premium.html" class="active">Premium</a></li>
+                <li><a href="profile.html" id="profile-link" style="display: none;">Profil</a></li>
+                <li><a href="#" id="signup-link" class="modal-trigger">Inscription</a></li>
+                <li><a href="#" id="login-link" class="modal-trigger">Connexion</a></li>
+                <li><a href="admin.html" id="admin-link" style="display: none;">Admin</a></li>
+                <li><button id="logout-btn" class="btn btn-secondary" style="display: none;">Déconnexion</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="premium-hero">
+            <div class="premium-content">
+                <h1>Plan Premium</h1>
+                <div class="premium-logo">
+                    <span class="orbit">dead<span class="acsent">end</span>.</span> Premium
+                </div>
+                
+                <div class="premium-features">
+                    <div class="feature-card">
+                        <div class="feature-icon">👻</div>
+                        <h3>Voir des emplois qui n'existent pas</h3>
+                        <p>Accédez à notre base de données exclusive d'offres d'emploi fantômes qui n'étaient jamais destinées à être pourvues.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Être ghosté plus rapidement</h3>
+                        <p>Vivez le frisson d'être ignoré par les recruteurs en un temps record grâce à notre algorithme de ghosting premium.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">💀</div>
+                        <h3>Débloquer des stages non rémunérés exclusifs</h3>
+                        <p>Accédez à notre collection soigneusement sélectionnée d'opportunités "d'expérience" qui paient en visibilité.</p>
+                    </div>
+                </div>
+                
+                <div class="premium-cta">
+                    <h2>Prêt à gaspiller votre argent ?</h2>
+                    <p class="premium-price">Seulement 99,99€/mois</p>
+                    <button class="btn btn-primary premium-btn">S'abonner à la Déception</button>
+                    <p class="premium-disclaimer">*Résultats non garantis. Satisfaction non incluse.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="modal-close" data-modal="login-modal">&times;</span>
+            <h2>Connexion</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Adresse email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mot de passe</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Se connecter</button>
+                <p class="modal-switch">Pas encore de compte ? <a href="#" id="switch-to-signup">S'inscrire</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signup-modal">
+        <div class="modal-content">
+            <span class="modal-close" data-modal="signup-modal">&times;</span>
+            <h2>Inscription</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-fullname">Nom complet</label>
+                    <input type="text" id="signup-fullname" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Adresse email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-phone">Téléphone</label>
+                    <input type="tel" id="signup-phone">
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Mot de passe</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm">Confirmer le mot de passe</label>
+                    <input type="password" id="signup-confirm" required>
+                </div>
+                <button type="submit" class="btn btn-primary">S'inscrire</button>
+                <p class="modal-switch">Déjà un compte ? <a href="#" id="switch-to-login">Se connecter</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cookie Policy Modal -->
+    <div class="modal" id="cookie-modal">
+        <div class="modal-content">
+            <div class="cookie-content">
+                <p>🍪 <strong>Nous utilisons des cookies.</strong> Pas les bons, pas ceux au chocolat, mais les petits fichiers agaçants qui s'incrustent dans votre navigateur. Ils ne servent à rien d'utile, mais ils nous donnent l'illusion de faire comme les vrais sites. En continuant à utiliser <span class="orbit">dead<span class="acsent">end</span>.</span>, vous acceptez que votre vie privée prenne une petite claque… mais promis, on n'a pas le temps d'espionner qui que ce soit.</p>
+                <div class="cookie-actions">
+                    <button type="button" class="btn btn-primary" id="accept-cookies">J'accepte</button>
+                    <button type="button" class="btn btn-secondary" id="decline-cookies">Je refuse</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 <span class="orbit">dead<span class="acsent">end</span>.</span> Tous droits réservés.</p>
+            <a href="admin.html" class="admin-link">Administration</a>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

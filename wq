@@ -1,0 +1,28 @@
+[33m1ed7485[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeat/my-feature[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/feat/my-feature[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m remove node_modules from repo
+[33m00bd553[m merge_commit
+[33m95ed7bb[m[33m ([m[1;32mgo_to_main[m[33m)[m +feat
+[33mdc9131b[m  push du 7 octobre
+[33m6e46b13[m fix database
+[33mc907e48[m bussess page and login
+[33m8d0a4b3[m profile.html
+[33m874d6a0[m readme
+[33m76e9a3b[m Add files via upload
+[33me4141e8[m vibeing
+[33m97759b3[m vibecode
+[33m5e7b402[m Merge branch 'main' of github.com:EpitechMscProPromo2028/T-WEB-501-NCE_15
+[33m260c2ac[m  push avant la fin du day01 du projet
+[33mcae6013[m gitignore
+[33m56de253[m test
+[33m702c8df[m test
+[33m4f8cab1[m test
+[33mb9998d9[m test
+[33m072a7db[m test
+[33m0792019[m npm run dev
+[33md90cc9d[m npm run dev
+[33m9c0353a[m npm run dev
+[33mddba46a[m package mv
+[33m5d7baad[m  third commit
+[33m890a732[m chore: ignore package-lock.json
+[33m59d7987[m chore: track package-lock.json for reproducible installs
+[33m3019a21[m  first commit
+[33m32c35cc[m first commit

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeadEnd - Offres d'emploi</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbit&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">dead<span class="acsent">end</span>.</a>
+            <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            <ul id="nav-menu">
+                <li><a href="companies.html" class="entreprise-nav-link">Entreprises</a></li>
+                <li><a href="about.html">À propos</a></li>
+                <li><a href="premium.html">Premium</a></li>
+                <li><a href="profile.html" id="profile-link" style="display: none;">Profil</a></li>
+                <li><a href="business.html" id="business-link" style="display: none;">Votre Entreprise</a></li>
+                <li><a href="#" id="signup-link" class="modal-trigger">Inscription</a></li>
+                <li><a href="#" id="login-link" class="modal-trigger">Connexion</a></li>
+                <li><a href="admin.html" id="admin-link" style="display: none;">Admin</a></li>
+                <li><button id="logout-btn" class="btn btn-secondary" style="display: none;">Déconnexion</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="home-hero" id="home-hero">
+            <div class="home-logo">dead<span class="acsent">end</span>.</div>
+            <div class="home-search">
+                <input type="text" id="search-input" placeholder="Rechercher une offre (titre, entreprise, lieu)" class="search-input">
+                <button id="unlucky-btn" class="btn btn-secondary" style="display: none;">J'ai pas de chance</button>
+            </div>
+        </section>
+        <div class="jobs-container" id="jobs-container">
+            <div class="spinner" id="loading-spinner"></div>
+        </div>
+
+        <div class="pagination" id="pagination-container"></div>
+    </main>
+
+    <!-- Job Details Modal -->
+    <div class="job-details-panel" id="job-details-panel">
+        <div id="job-details-content">
+            <button class="job-details-close" id="close-details">&times;</button>
+            <div class="spinner" id="details-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Application Form Modal -->
+    <div class="apply-form-container" id="apply-form-container">
+        <div class="apply-form">
+            <h2>Postuler à cette offre</h2>
+            <form id="apply-form">
+                <div class="form-group">
+                    <label for="applicant-name">Nom complet</label>
+                    <input type="text" id="applicant-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="applicant-email">Email</label>
+                    <input type="email" id="applicant-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="applicant-phone">Téléphone</label>
+                    <input type="tel" id="applicant-phone">
+                </div>
+                <div class="form-group">
+                    <label for="application-message">Message de motivation</label>
+                    <textarea id="application-message" placeholder="Expliquez pourquoi vous êtes intéressé par ce poste..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-apply">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Postuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="modal-close" data-modal="login-modal">&times;</span>
+            <h2>Connexion</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Adresse email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mot de passe</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Se connecter</button>
+                <p class="modal-switch">Pas encore de compte ? <a href="#" id="switch-to-signup">S'inscrire</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signup-modal">
+        <div class="modal-content">
+            <span class="modal-close" data-modal="signup-modal">&times;</span>
+            <h2>Inscription</h2>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-fullname">Nom complet</label>
+                    <input type="text" id="signup-fullname" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Adresse email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-phone">Téléphone</label>
+                    <input type="tel" id="signup-phone">
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Mot de passe</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm">Confirmer le mot de passe</label>
+                    <input type="password" id="signup-confirm" required>
+                </div>
+                <button type="submit" class="btn btn-primary">S'inscrire</button>
+                <p class="modal-switch">Déjà un compte ? <a href="#" id="switch-to-login">Se connecter</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cookie Policy Modal -->
+    <div class="modal" id="cookie-modal">
+        <div class="modal-content">
+            <div class="cookie-content">
+                <p>🍪 <strong>Nous utilisons des cookies.</strong> Pas les bons, pas ceux au chocolat, mais les petits fichiers agaçants qui s'incrustent dans votre navigateur. Ils ne servent à rien d'utile, mais ils nous donnent l'illusion de faire comme les vrais sites. En continuant à utiliser <span class="orbit">dead<span class="acsent">end</span>.</span>, vous acceptez que votre vie privée prenne une petite claque… mais promis, on n'a pas le temps d'espionner qui que ce soit.</p>
+                <div class="cookie-actions">
+                    <button type="button" class="btn btn-primary" id="accept-cookies">J'accepte</button>
+                    <button type="button" class="btn btn-secondary" id="decline-cookies">Je refuse</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2025 <span class="orbit">dead<span class="acsent">end</span>.</span> Tous droits réservés.</p>
+            <a href="admin.html" class="admin-link">Administration</a>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
