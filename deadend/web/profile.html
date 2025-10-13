@@ -1,81 +1,101 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mon profil - DeadEnd</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbit&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-  <header>
-    <nav>
-      <a href="index.html" class="logo">dead<span class="acsent">end</span>.</a>
-      <ul>
-        <li><a href="companies.html" class="entreprise-nav-link">Entreprises</a></li>
-        <li><a href="about.html">À propos</a></li>
-        <li><a href="premium.html">Premium</a></li>
-        <li><a href="profile.html" id="profile-link" class="active" style="display: none;">Profil</a></li>
-        <li><a href="#" id="signup-link" class="modal-trigger">Inscription</a></li>
-        <li><a href="#" id="login-link" class="modal-trigger">Connexion</a></li>
-        <li><a href="admin.html" id="admin-link" style="display:none;">Admin</a></li>
-        <li><button id="logout-btn" class="btn btn-secondary" style="display:none;">Déconnexion</button></li>
-      </ul>
-    </nav>
-  </header>
 
-  <main class="container">
-    <section class="card" style="margin-top:1rem;">
-      <h2>Mon profil</h2>
-      <div id="profile-info">
-        <div class="spinner" id="profile-spinner"></div>
-      </div>
-    </section>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Mon profil - DeadEnd</title>
+		<link rel="icon" type="image/png" href="../../public/favi.png">
+		<link rel="stylesheet" href="css/styles.css">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Orbit&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	</head>
 
-    <section class="card" style="margin-top:1rem;">
-      <h2>Mon CV</h2>
-      <div id="cv-section">
-        <div id="cv-current"></div>
-        <form id="cv-form" style="margin-top:0.5rem;">
-          <input type="file" id="cv-file" accept=".pdf,.doc,.docx" required />
-          <button type="submit" class="btn btn-primary">Mettre à jour mon CV</button>
-        </form>
-        <div class="small" style="margin-top:0.25rem;color:#666;">Formats acceptés: PDF, DOC, DOCX. Taille max 5 Mo.</div>
-      </div>
-    </section>
+	<body>
+		<header>
+			<nav>
+				<a href="index.html" class="logo">dead<span class="acsent">end</span>.</a>
+				<button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle menu">
+					<span class="hamburger-line"></span>
+					<span class="hamburger-line"></span>
+					<span class="hamburger-line"></span>
+				</button>
+				<ul id="nav-menu">
+					<li><a href="companies.html" class="entreprise-nav-link">Entreprises</a></li>
+					<li><a href="about.html">À propos</a></li>
+					<li><a href="premium.html">Premium</a></li>
+					<li><a href="profile.html" id="profile-link" class="active" style="display: none;">Profil</a></li>
+					<li><a href="business.html" id="business-link" style="display: none;">Votre
+						Entreprise</a></li>
+					<li><a href="#" id="signup-link" class="modal-trigger">Inscription</a></li>
+					<li><a href="#" id="login-link" class="modal-trigger">Connexion</a></li>
+					<li><a href="admin.html" id="admin-link" style="display:none;">Admin</a></li>
+					<li><button id="logout-btn" class="btn btn-secondary" style="display:none;">Déconnexion</button></li>
+				</ul>
+			</nav>
+		</header>
 
-    <section class="card" style="margin-top:1rem;">
-      <h2>Mes candidatures</h2>
-      <div id="applications-list">
-        <div class="spinner" id="apps-spinner"></div>
-      </div>
-    </section>
-  </main>
+		<main class="container">
+			<section class="card" style="margin-top:1rem;">
+				<h2>Mon profil</h2>
+				<div id="profile-info">
+					<div class="spinner" id="profile-spinner"></div>
+				</div>
+			</section>
 
-  <!-- Cookie Policy Modal -->
-  <div class="modal" id="cookie-modal">
-      <div class="modal-content">
-          <div class="cookie-content">
-              <p>🍪 <strong>Nous utilisons des cookies.</strong> Pas les bons, pas ceux au chocolat, mais les petits fichiers agaçants qui s'incrustent dans votre navigateur. Ils ne servent à rien d'utile, mais ils nous donnent l'illusion de faire comme les vrais sites. En continuant à utiliser <span class="orbit">dead<span class="acsent">end</span>.</span>, vous acceptez que votre vie privée prenne une petite claque… mais promis, on n'a pas le temps d'espionner qui que ce soit.</p>
-              <div class="cookie-actions">
-                  <button type="button" class="btn btn-primary" id="accept-cookies">J'accepte</button>
-                  <button type="button" class="btn btn-secondary" id="decline-cookies">Je refuse</button>
-              </div>
-          </div>
-      </div>
-  </div>
+			<section class="card" style="margin-top:1rem;">
+				<h2>Mon CV</h2>
+				<div id="cv-section">
+					<div id="cv-current"></div>
+					<form id="cv-form" style="margin-top:0.5rem;">
+						<input type="file" id="cv-file" accept=".pdf,.doc,.docx" required>
+						<button type="submit" class="btn btn-primary">Mettre à jour mon CV</button>
+					</form>
+					<div class="small" style="margin-top:0.25rem;color:#666;">Formats acceptés: PDF, DOC,
+						DOCX. Taille max 5 Mo.</div>
+				</div>
+			</section>
 
-  <footer>
-      <div class="footer-content">
-          <p>&copy; 2024 <span class="orbit">dead<span class="acsent">end</span>.</span> Tous droits réservés.</p>
-          <a href="admin.html" class="admin-link">Administration</a>
-      </div>
-  </footer>
+			<section class="card" style="margin-top:1rem;">
+				<h2>Mes candidatures</h2>
+				<div id="applications-list">
+					<div class="spinner" id="apps-spinner"></div>
+				</div>
+			</section>
+		</main>
 
-  <script src="js/api.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/profile.js"></script>
-</body>
+		<!-- Cookie Policy Modal -->
+		<div class="modal" id="cookie-modal">
+			<div class="modal-content">
+				<div class="cookie-content">
+					<p>🍪 <strong>Nous utilisons des cookies.</strong>
+						Pas les bons, pas ceux au chocolat,
+						mais les petits fichiers agaçants qui s'incrustent dans votre navigateur. Ils ne
+						servent à rien d'utile, mais ils nous donnent l'illusion de faire comme les
+						vrais sites. En continuant à utiliser <span class="orbit">dead<span class="acsent">end</span>.</span>, vous acceptez que votre vie
+						privée prenne une petite claque… mais promis, on n'a pas le temps d'espionner
+						qui que ce soit.</p>
+					<div class="cookie-actions">
+						<button type="button" class="btn btn-primary" id="accept-cookies">J'accepte</button>
+						<button type="button" class="btn btn-secondary" id="decline-cookies">Je
+							refuse</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<footer>
+			<div class="footer-content">
+				<p>&copy; 2025 <span class="orbit">dead<span class="acsent">end</span>.</span>
+					Tous droits
+					réservés.</p>
+			</div>
+		</footer>
+
+		<script src="js/api.js"></script>
+		<script src="js/auth.js"></script>
+		<script src="js/hamburger.js"></script>
+		<script src="js/profile.js"></script>
+	</body>
 </html>

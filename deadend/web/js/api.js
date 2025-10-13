@@ -41,7 +41,6 @@ class API {
 		}
 	}
 
-	// Authentication
 	static async login(email, password) {
 		return this.request("/auth/login", {
 			method: "POST",
@@ -56,7 +55,6 @@ class API {
 		});
 	}
 
-	// Job ads
 	static async getAds(page = 1, limit = 10) {
 		return this.request(`/ads?page=${page}&limit=${limit}`);
 	}
@@ -91,10 +89,41 @@ class API {
 	}
 
 	static async createApplication(applicationData) {
-		return this.request("/applications", {
+		if (applicationData instanceof FormData) {
+			return this.request("/applications", {
+				method: "POST",
+				body: applicationData,
+			});
+		} else {
+			return this.request("/applications", {
+				method: "POST",
+				body: JSON.stringify(applicationData),
+			});
+		}
+	}
+
+	static async createApplicationWithoutAccount(applicationData) {
+		// For applications without account - no auth token needed
+		const url = `${API_BASE_URL}/applications/without-account`;
+		const config = {
 			method: "POST",
-			body: JSON.stringify(applicationData),
-		});
+			body: applicationData,
+			// Let the browser set Content-Type for multipart boundaries
+		};
+
+		try {
+			const response = await fetch(url, config);
+			const data = await response.json();
+
+			if (!response.ok) {
+				throw new Error(data.error || `HTTP ${response.status}`);
+			}
+
+			return data;
+		} catch (error) {
+			console.error("API request failed:", error);
+			throw error;
+		}
 	}
 
 	static async updateApplication(id, status) {
@@ -110,7 +139,6 @@ class API {
 		});
 	}
 
-	// Users
 	static async getUsers() {
 		return this.request("/users");
 	}
@@ -138,11 +166,9 @@ class API {
 		return this.request("/users/cv", {
 			method: "POST",
 			body: form,
-			// Let the browser set Content-Type for multipart boundaries
 		});
 	}
 
-	// Companies
 	static async getCompanies() {
 		return this.request("/companies");
 	}
@@ -171,12 +197,10 @@ class API {
 		});
 	}
 
-	// Health check
 	static async healthCheck() {
 		return this.request("/health");
 	}
 
-	// Business account creation
 	static async createBusinessAccount(businessData) {
 		return this.request("/auth/business-signup", {
 			method: "POST",

@@ -85,6 +85,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (e.target.classList.contains('view-job-btn')) {
       const jobId = e.target.getAttribute('data-job-id');
       await showJobApplications(jobId);
+    } else if (e.target.classList.contains('view-cv-btn')) {
+      const cvPath = e.target.getAttribute('data-cv-path');
+      if (cvPath) {
+        window.open(cvPath, '_blank');
+      }
     }
   });
 
@@ -139,6 +144,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       'rejected': '#dc3545'
     };
     const statusColor = statusColors[app.status] || '#666';
+    const hasCv = app.cv_file_path && app.cv_file_path.trim() !== '';
 
     return `
       <div class="list-item application-item">
@@ -150,6 +156,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         <div class="list-meta">
           <span class="tag" style="background:${statusColor};color:white;">${escapeHtml(app.status || '')}</span>
           <span class="muted">${createdAt}</span>
+          ${hasCv ? `<button class="btn btn-secondary btn-sm view-cv-btn" data-cv-path="${escapeHtml(app.cv_file_path)}">Voir CV</button>` : ''}
         </div>
       </div>
     `;

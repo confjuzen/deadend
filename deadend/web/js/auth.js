@@ -83,7 +83,7 @@ class Auth {
 
     static async requireAdmin() {
         if (!this.isLoggedIn() || !this.isAdmin()) {
-            window.location.href = 'index.html';
+            window.location.href = 'admin.html';
             return false;
         }
         return true;
@@ -191,8 +191,36 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 Modal.closeAll();
                 
-                // Reload page to update UI
-                window.location.reload();
+                // Check if user was trying to apply for a job
+                const wasApplying = sessionStorage.getItem('pendingJobApplication');
+                if (wasApplying) {
+                    sessionStorage.removeItem('pendingJobApplication');
+                    // Update UI and show apply form
+                    await Auth.updateUI();
+                    if (window.jobBoard && window.jobBoard.currentJobId) {
+                        window.jobBoard.showApplyForm();
+                    }
+                    return;
+                }
+                
+                // Redirect based on user role
+                if (response.user.role === 'business' && response.user.company_id) {
+                    // Business users go to business dashboard
+                    window.location.href = 'business.html';
+                } else if (response.user.role === 'admin') {
+                    // Admins go to admin panel
+                    window.location.href = 'admin.html';
+                } else {
+                    // Regular users stay on current page or go to home
+                    const currentPage = window.location.pathname;
+                    if (currentPage.includes('companies.html') || currentPage.includes('business.html')) {
+                        // If on business-related pages, redirect to home
+                        window.location.href = 'index.html';
+                    } else {
+                        // Otherwise reload current page
+                        window.location.reload();
+                    }
+                }
             } catch (error) {
                 alert('Erreur de connexion: ' + error.message);
             }
@@ -230,8 +258,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 Modal.closeAll();
                 
-                // Reload page to update UI
-                window.location.reload();
+                // Redirect based on user role (regular users go to home)
+                const currentPage = window.location.pathname;
+                if (currentPage.includes('companies.html') || currentPage.includes('business.html')) {
+                    // If on business-related pages, redirect to home
+                    window.location.href = 'index.html';
+                } else {
+                    // Otherwise reload current page
+                    window.location.reload();
+                }
             } catch (error) {
                 alert('Erreur d\'inscription: ' + error.message);
             }

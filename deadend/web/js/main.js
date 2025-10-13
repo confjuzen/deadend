@@ -5,11 +5,21 @@ class JobBoard {
     constructor() {
         this.currentPage = 1;
         this.jobsPerPage = 10;
-        this.currentJobId = null;
+        this._currentJobId = null;
         this.latestAds = [];
         this.userApplications = [];
         this.isLoading = false;
+        console.log('JobBoard constructor initialized, currentJobId:', this.currentJobId);
         this.init();
+    }
+
+    set currentJobId(value) {
+        console.log('currentJobId changing from:', this._currentJobId, 'to:', value);
+        this._currentJobId = value;
+    }
+
+    get currentJobId() {
+        return this._currentJobId;
     }
 
     async init() {
@@ -173,20 +183,34 @@ class JobBoard {
             });
         }
 
-        // Apply button
+        // Apply button - general handler for all apply buttons
         document.addEventListener('click', (e) => {
             if (e.target.classList.contains('apply-btn')) {
                 e.preventDefault();
-                this.currentJobId = e.target.dataset.jobId;
+                console.log('🎯 Apply button clicked!');
+                console.log('Button element:', e.target);
+                console.log('Button dataset:', e.target.dataset);
+                console.log('Job ID from button:', e.target.dataset.jobId);
+
+                if (e.target.dataset.jobId) {
+                    console.log('✅ Setting currentJobId to:', e.target.dataset.jobId);
+                    this.currentJobId = e.target.dataset.jobId;
+                    console.log('✅ currentJobId is now:', this.currentJobId);
+                } else {
+                    console.error('❌ No jobId found on button!');
+                }
+
+                console.log('🔄 Calling showApplyForm()');
                 this.showApplyForm();
             }
         });
 
         // Card click opens details
         document.addEventListener('click', (e) => {
+            // Don't handle card clicks if clicking on apply/learn-more buttons (they have their own handlers)
             const applyClick = e.target.closest && e.target.closest('.apply-btn');
             const learnMoreClick = e.target.closest && e.target.closest('.learn-more-btn');
-            if (applyClick || learnMoreClick) return; // buttons have own handlers
+            if (applyClick || learnMoreClick) return;
 
             const card = e.target.closest && e.target.closest('.job-card[data-job-id]');
             if (card) {
@@ -224,14 +248,28 @@ class JobBoard {
 
         // Close job details when clicking outside the dialog (on overlay)
         document.addEventListener('click', (e) => {
-            if (e.target && e.target.id === 'job-details-panel') {
-                this.hideJobDetails();
+            const panel = document.getElementById('job-details-panel');
+            const content = document.getElementById('job-details-content');
+
+            if (panel && panel.classList.contains('open')) {
+                // Close if clicking on the overlay (but not on the content)
+                if (e.target === panel || (content && !content.contains(e.target) && e.target !== content)) {
+                    this.hideJobDetails();
+                }
             }
         });
     }
 
+    // Debug method to log current state
+    logCurrentState() {
+        console.log('🔍 Current JobBoard state:');
+        console.log('  - currentJobId:', this.currentJobId);
+        console.log('  - latestAds length:', this.latestAds.length);
+        console.log('  - userApplications length:', this.userApplications.length);
+        console.log('  - isLoading:', this.isLoading);
+    }
+
     async loadUserApplications() {
-        // Load user's applications if logged in
         if (Auth.isLoggedIn()) {
             try {
                 this.userApplications = await API.getApplications();
@@ -419,18 +457,63 @@ class JobBoard {
         this.hideDetailsSpinner();
     }
 
-    hideJobDetails() {
-        const panel = document.getElementById('job-details-panel');
-        panel.classList.remove('open');
+    async showJobDetails(jobId) {
+        try {
+            this.showDetailsSpinner();
+            console.log('showJobDetails called with jobId:', jobId);
+
+            // Get the specific job details
+            const job = await API.getAd(jobId);
+            console.log('Retrieved job:', job);
+
+            // Set current job ID for application form
+            this.currentJobId = jobId;
+            console.log('Set currentJobId to:', this.currentJobId);
+
+            // Show the job details panel
+            const panel = document.getElementById('job-details-panel');
+            panel.classList.add('open');
+
+            // Add event listener for apply button in job details
+            const applyBtn = panel.querySelector('.apply-btn');
+            if (applyBtn) {
+                applyBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    console.log('Apply button in job details clicked via direct listener, jobId:', e.target.dataset.jobId);
+                    this.currentJobId = e.target.dataset.jobId;
+                    console.log('Set currentJobId to:', this.currentJobId);
+                    this.showApplyForm();
+                });
+            }
+
+            // Render the job details
+            this.renderJobDetails(job);
+
+        } catch (error) {
+            console.error('Error loading job details:', error);
+            alert('Erreur lors du chargement des détails de l\'offre: ' + error.message);
+            this.hideDetailsSpinner();
+        }
     }
 
-    showApplyForm() {
+    hideJobDetails() {
+        const panel = document.getElementById('job-details-panel');
+        if (panel) {
+            panel.classList.remove('open');
+        }
+        // Don't clear currentJobId here - it should persist for the current application process
+        console.log('hideJobDetails called - keeping currentJobId:', this.currentJobId);
+    }
+
+    async showApplyForm() {
         const user = Auth.getCurrentUser();
         if (!user) {
-            alert('Vous devez être connecté pour postuler');
-            window.location.href = 'login.html';
+            // Show options: login or apply without account
+            this.showApplyOptions();
             return;
         }
+
+        console.log('showApplyForm called, currentJobId:', this.currentJobId);
 
         // Pre-fill form if user is logged in
         if (user) {
@@ -439,41 +522,318 @@ class JobBoard {
             document.getElementById('applicant-phone').value = user.phone || '';
         }
 
+        // Load user profile to check for existing CV
+        try {
+            const profile = await API.getProfile();
+            this.renderExistingCV(profile.cv_url);
+        } catch (error) {
+            console.error('Error loading profile:', error);
+            // Continue without CV info if profile loading fails
+            this.renderExistingCV(null);
+        }
+
         document.getElementById('apply-form-container').style.display = 'flex';
     }
 
+    showApplyOptions() {
+        // Create a modal to show options: login or apply without account
+        const existingModal = document.getElementById('apply-options-modal');
+        if (existingModal) {
+            existingModal.remove();
+        }
+
+        const modal = document.createElement('div');
+        modal.id = 'apply-options-modal';
+        modal.className = 'modal active';
+        modal.innerHTML = `
+            <div class="modal-content">
+                <span class="modal-close" data-modal="apply-options-modal">&times;</span>
+                <h2>Postuler à cette offre</h2>
+                <p>Pour postuler à cette offre, vous avez deux options :</p>
+                <div class="apply-options">
+                    <button class="btn btn-primary" id="login-to-apply">
+                        Se connecter
+                        <small>Vos informations seront sauvegardées</small>
+                    </button>
+                    <button class="btn btn-secondary" id="apply-without-account">
+                        Postuler sans compte
+                    </button>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(modal);
+
+        // Add event listeners
+        const closeBtn = modal.querySelector('.modal-close');
+        closeBtn.addEventListener('click', () => {
+            modal.remove();
+        });
+
+        const loginBtn = modal.querySelector('#login-to-apply');
+        loginBtn.addEventListener('click', () => {
+            modal.remove();
+            // Mark that user was trying to apply
+            sessionStorage.setItem('pendingJobApplication', 'true');
+            Modal.open('login-modal');
+        });
+
+        const applyWithoutBtn = modal.querySelector('#apply-without-account');
+        applyWithoutBtn.addEventListener('click', () => {
+            modal.remove();
+            this.showApplyFormWithoutAccount();
+        });
+
+        // Close on outside click
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.remove();
+            }
+        });
+    }
+
+    showApplyFormWithoutAccount() {
+        console.log('showApplyFormWithoutAccount called, currentJobId:', this.currentJobId);
+
+        // Clear form fields since user is not logged in
+        document.getElementById('applicant-name').value = '';
+        document.getElementById('applicant-email').value = '';
+        document.getElementById('applicant-phone').value = '';
+        document.getElementById('application-message').value = '';
+
+        // For users without account, always show CV upload section
+        this.renderExistingCV(null);
+
+        // Mark the form as "without account" mode
+        const form = document.getElementById('apply-form');
+        form.dataset.withoutAccount = 'true';
+
+        document.getElementById('apply-form-container').style.display = 'flex';
+    }
+
+    renderExistingCV(cvUrl) {
+        const cvSection = document.getElementById('cv-section');
+        const cvUploadSection = document.getElementById('cv-upload-section');
+        if (!cvSection || !cvUploadSection) return;
+
+        if (!cvUrl) {
+            cvSection.innerHTML = `
+                <p>Aucun CV enregistré dans votre profil.</p>
+                <p>Vous pouvez en télécharger un ci-dessous pour cette candidature.</p>
+            `;
+            cvUploadSection.style.display = 'block';
+            return;
+        }
+
+        const absolute = cvUrl.startsWith('http') ? cvUrl : `${location.origin}${cvUrl}`;
+        const fileName = cvUrl.split('/').pop();
+        cvSection.innerHTML = `
+            <div class="cv-existing">
+                <p><strong>CV actuel dans votre profil:</strong> <a href="${absolute}" target="_blank" rel="noopener">${this.escapeHtml(fileName)}</a></p>
+                <div class="cv-options">
+                    <label class="cv-option">
+                        <input type="radio" name="cv-choice" value="existing" checked>
+                        <span>Utiliser mon CV existant</span>
+                    </label>
+                    <label class="cv-option">
+                        <input type="radio" name="cv-choice" value="new">
+                        <span>Télécharger un nouveau CV pour cette candidature</span>
+                    </label>
+                </div>
+            </div>
+        `;
+
+        // Show upload section initially (for new CV option)
+        cvUploadSection.style.display = 'none';
+
+        // Add event listeners for CV choice
+        const existingRadio = cvSection.querySelector('input[value="existing"]');
+        const newRadio = cvSection.querySelector('input[value="new"]');
+
+        if (existingRadio && newRadio) {
+            existingRadio.addEventListener('change', () => {
+                if (existingRadio.checked) {
+                    cvUploadSection.style.display = 'none';
+                }
+            });
+
+            newRadio.addEventListener('change', () => {
+                if (newRadio.checked) {
+                    cvUploadSection.style.display = 'block';
+                }
+            });
+        }
+    }
+
     hideApplyForm() {
+        console.log('hideApplyForm called, currentJobId before:', this.currentJobId);
         document.getElementById('apply-form-container').style.display = 'none';
         document.getElementById('apply-form').reset();
-        this.currentJobId = null;
+        document.getElementById('cv-upload').value = ''; // Clear file input
+        
+        // Clear the "without account" flag
+        const form = document.getElementById('apply-form');
+        delete form.dataset.withoutAccount;
+        
+        // Don't clear currentJobId - it should persist for the current job being applied to
+        console.log('hideApplyForm kept currentJobId:', this.currentJobId);
     }
 
     async submitApplication() {
+        console.log('🚀 submitApplication called');
         const user = Auth.getCurrentUser();
-        if (!user) {
+        const form = document.getElementById('apply-form');
+        const isWithoutAccount = form.dataset.withoutAccount === 'true';
+        
+        if (!user && !isWithoutAccount) {
             alert('Vous devez être connecté pour postuler');
             return;
         }
 
+        if (user) {
+            console.log('👤 User is logged in:', user.email);
+        } else {
+            console.log('👤 Applying without account');
+        }
+
         const message = document.getElementById('application-message').value;
+        const cvChoice = document.querySelector('input[name="cv-choice"]:checked');
+        const cvFile = document.getElementById('cv-upload').files[0];
+
+        // Debug logging
+        console.log('📋 Form state:');
+        console.log('  - Message:', message ? 'has content' : 'empty');
+        console.log('  - CV Choice:', cvChoice ? cvChoice.value : 'none');
+        console.log('  - CV File:', cvFile ? 'selected' : 'none');
+
+        console.log('🔍 Current job ID:', this.currentJobId);
+        console.log('🔍 Current job ID type:', typeof this.currentJobId);
+        console.log('🔍 Current job ID length:', this.currentJobId ? this.currentJobId.length : 'N/A');
+
+        if (!this.currentJobId) {
+            console.log('❌ currentJobId is null/undefined!');
+            this.logCurrentState();
+            // Try to get job ID from other sources as fallback
+            console.log('🔄 Trying to find job ID from other sources...');
+            // Check if we're in a job details context
+            const jobDetailsPanel = document.getElementById('job-details-panel');
+            if (jobDetailsPanel && jobDetailsPanel.classList.contains('open')) {
+                const applyBtn = jobDetailsPanel.querySelector('.apply-btn');
+                if (applyBtn && applyBtn.dataset.jobId) {
+                    console.log('✅ Found job ID from job details apply button:', applyBtn.dataset.jobId);
+                    this.currentJobId = applyBtn.dataset.jobId;
+                }
+            }
+
+            // Also check if there are any apply buttons in the DOM with job IDs
+            const allApplyButtons = document.querySelectorAll('.apply-btn');
+            console.log('🔍 Found', allApplyButtons.length, 'apply buttons in DOM');
+            allApplyButtons.forEach((btn, index) => {
+                console.log(`  Button ${index}:`, btn.dataset.jobId);
+            });
+        }
+
+        if (!this.currentJobId) {
+            console.log('❌ Still no currentJobId found!');
+            alert('Erreur: Aucun ID d\'offre trouvé. Veuillez réessayer.');
+            return;
+        }
+
+        console.log('✅ Proceeding with currentJobId:', this.currentJobId);
+
+        // For applications without account, validate required fields
+        if (isWithoutAccount) {
+            const name = document.getElementById('applicant-name').value.trim();
+            const email = document.getElementById('applicant-email').value.trim();
+            
+            if (!name || !email) {
+                alert('Veuillez remplir au minimum votre nom et votre email');
+                return;
+            }
+            
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Veuillez saisir un email valide');
+                return;
+            }
+            
+            // For applications without account, CV is required
+            if (!cvFile) {
+                alert('Un CV est requis pour postuler sans compte');
+                return;
+            }
+        }
+
+        // Determine CV handling
+        let useExistingCV = false;
+        if (cvChoice) {
+            useExistingCV = cvChoice.value === 'existing';
+        }
+
+        // If user chose to upload new CV, validate the file
+        if (!useExistingCV && cvFile) {
+            // Validate file size (5MB limit)
+            if (cvFile.size > 5 * 1024 * 1024) {
+                alert('Le fichier CV ne doit pas dépasser 5MB');
+                return;
+            }
+
+            // Validate file type
+            const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+            if (!allowedTypes.includes(cvFile.type)) {
+                alert('Seuls les fichiers PDF, DOC et DOCX sont acceptés pour le CV');
+                return;
+            }
+        }
+
+        // If user chose new CV but didn't select a file (only for logged in users)
+        if (!isWithoutAccount && !useExistingCV && !cvFile) {
+            alert('Veuillez sélectionner un fichier CV ou choisir d\'utiliser votre CV existant');
+            return;
+        }
 
         try {
-            await API.createApplication({
-                ad_id: this.currentJobId,
-                message: message
-            });
+            // Create FormData for file upload
+            const formData = new FormData();
+            formData.append('ad_id', this.currentJobId);
+            formData.append('message', message);
+            console.log('Sending application for ad_id:', this.currentJobId);
+
+            // Add applicant information for applications without account
+            if (isWithoutAccount) {
+                formData.append('applicant_name', document.getElementById('applicant-name').value);
+                formData.append('applicant_email', document.getElementById('applicant-email').value);
+                formData.append('applicant_phone', document.getElementById('applicant-phone').value);
+                formData.append('without_account', 'true');
+            }
+
+            if (useExistingCV && !isWithoutAccount) {
+                // Use existing CV - only for logged in users
+                formData.append('use_existing_cv', 'true');
+            } else if (cvFile) {
+                formData.append('cv', cvFile);
+            }
+
+            // Use different API endpoint for applications without account
+            if (isWithoutAccount) {
+                await API.createApplicationWithoutAccount(formData);
+            } else {
+                await API.createApplication(formData);
+            }
 
             alert('Votre candidature a été envoyée avec succès!');
             this.hideApplyForm();
-            
-            // Reload applications to update UI
-            await this.loadUserApplications();
-            
-            // Re-render jobs to update button states
-            this.renderJobs(this.latestAds);
-            
-            // Close job details panel if open
-            this.hideJobDetails();
+
+            // Reload applications to update UI (only for logged in users)
+            if (!isWithoutAccount) {
+                await this.loadUserApplications();
+                // Re-render jobs to update button states
+                this.renderJobs(this.latestAds);
+            }
+
+            // Don't close job details panel here - let user close it manually if they want
+            // this.hideJobDetails();
         } catch (error) {
             console.error('Error submitting application:', error);
             alert('Erreur lors de l\'envoi de la candidature: ' + error.message);
@@ -720,5 +1080,5 @@ class JobBoard {
 }
 // Initialize the application
 document.addEventListener('DOMContentLoaded', function() {
-    new JobBoard();
+    window.jobBoard = new JobBoard();
 });

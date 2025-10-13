@@ -5,6 +5,7 @@
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 		<title>Offre aléatoire - deadend.</title>
+		<link rel="icon" type="image/png" href="../../public/favi.png">
 		<link rel="stylesheet" href="css/styles.css">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,13 +17,17 @@
 		<header>
 			<nav>
 				<a href="index.html" class="logo">dead<span class="acsent">end</span>.</a>
-				<ul>
+				<button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle menu">
+					<span class="hamburger-line"></span>
+					<span class="hamburger-line"></span>
+					<span class="hamburger-line"></span>
+				</button>
+				<ul id="nav-menu">
 					<li><a href="companies.html">Entreprises</a></li>
 					<li><a href="about.html">À propos</a></li>
 					<li><a href="premium.html">Premium</a></li>
 					<li><a href="profile.html" id="profile-link" style="display: none;">Profil</a></li>
-					<li><a href="business.html" id="business-link" style="display: none;">Votre
-						Entreprise</a></li>
+					<li><a href="business.html" id="business-link" style="display: none;">Votre Entreprise</a></li>
 					<li><a href="#" id="signup-link" class="modal-trigger">Inscription</a></li>
 					<li><a href="#" id="login-link" class="modal-trigger">Connexion</a></li>
 					<li><a href="admin.html" id="admin-link" style="display: none;">Admin</a></li>
@@ -45,19 +50,220 @@
 			</div>
 		</main>
 
+		<!-- Login Modal -->
+		<div class="modal" id="login-modal">
+			<div class="modal-content">
+				<span class="modal-close" data-modal="login-modal">&times;</span>
+				<h2>Connexion</h2>
+				<form id="login-form">
+					<div class="form-group">
+						<label for="login-email">Adresse email</label>
+						<input type="email" id="login-email" required>
+					</div>
+					<div class="form-group">
+						<label for="login-password">Mot de passe</label>
+						<input type="password" id="login-password" required>
+					</div>
+					<button type="submit" class="btn btn-primary">Se connecter</button>
+					<p class="modal-switch">Pas encore de compte ? <a href="#" id="switch-to-signup">S'inscrire</a></p>
+				</form>
+			</div>
+		</div>
+
+		<!-- Signup Modal -->
+		<div class="modal" id="signup-modal">
+			<div class="modal-content">
+				<span class="modal-close" data-modal="signup-modal">&times;</span>
+				<h2>Inscription</h2>
+				<form id="signup-form">
+					<div class="form-group">
+						<label for="signup-fullname">Nom complet</label>
+						<input type="text" id="signup-fullname" required>
+					</div>
+					<div class="form-group">
+						<label for="signup-email">Adresse email</label>
+						<input type="email" id="signup-email" required>
+					</div>
+					<div class="form-group">
+						<label for="signup-phone">Téléphone</label>
+						<input type="tel" id="signup-phone">
+					</div>
+					<div class="form-group">
+						<label for="signup-password">Mot de passe</label>
+						<input type="password" id="signup-password" required>
+					</div>
+					<div class="form-group">
+						<label for="signup-confirm">Confirmer le mot de passe</label>
+						<input type="password" id="signup-confirm" required>
+					</div>
+					<button type="submit" class="btn btn-primary">S'inscrire</button>
+					<p class="modal-switch">Déjà un compte ? <a href="#" id="switch-to-login">Se connecter</a></p>
+				</form>
+			</div>
+		</div>
+
+		<!-- Application Form Modal -->
+		<div class="apply-form-container" id="apply-form-container">
+			<div class="apply-form">
+				<h2>Postuler à cette offre</h2>
+				<form id="apply-form">
+					<div class="form-group">
+						<label for="applicant-name">Nom complet</label>
+						<input type="text" id="applicant-name" required>
+					</div>
+					<div class="form-group">
+						<label for="applicant-email">Email</label>
+						<input type="email" id="applicant-email" required>
+					</div>
+					<div class="form-group">
+						<label for="applicant-phone">Téléphone</label>
+						<input type="tel" id="applicant-phone">
+					</div>
+					<div class="form-group">
+						<label for="application-message">Message de motivation</label>
+						<textarea id="application-message" placeholder="Expliquez pourquoi vous êtes intéressé par ce poste..."></textarea>
+					</div>
+					<div class="form-group" id="cv-section">
+						<!-- CV section will be populated by JavaScript -->
+					</div>
+					<div class="form-group" id="cv-upload-section" style="display: none;">
+						<label for="cv-upload">CV (PDF, DOC, DOCX - max 5MB)</label>
+						<input type="file" id="cv-upload" name="cv" accept=".pdf,.doc,.docx">
+					</div>
+					<div class="form-actions">
+						<button type="button" class="btn btn-secondary" id="cancel-apply">Annuler</button>
+						<button type="submit" class="btn btn-primary">Postuler</button>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<!-- Apply Options Modal -->
+		<div class="modal" id="apply-options-modal">
+			<div class="modal-content">
+				<span class="modal-close" data-modal="apply-options-modal">&times;</span>
+				<h2>Postuler à cette offre</h2>
+				<p>Pour postuler à cette offre, vous avez deux options :</p>
+				<div class="apply-options">
+					<button class="btn btn-primary" id="login-to-apply">
+						Se connecter
+						<small>Vos informations seront sauvegardées</small>
+					</button>
+					<button class="btn btn-secondary" id="apply-without-account">
+						Postuler sans compte
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Cookie Policy Modal -->
+		<div class="modal" id="cookie-modal">
+			<div class="modal-content">
+				<div class="cookie-content">
+					<p>🍪 <strong>Nous utilisons des cookies.</strong> Pas les bons, pas ceux au chocolat, mais les petits fichiers agaçants qui s'incrustent dans votre navigateur. Ils ne servent à rien d'utile, mais ils nous donnent l'illusion de faire comme les vrais sites. En continuant à utiliser <span class="orbit">dead<span class="acsent">end</span>.</span>, vous acceptez que votre vie privée prenne une petite claque… mais promis, on n'a pas le temps d'espionner qui que ce soit.</p>
+					<div class="cookie-actions">
+						<button type="button" class="btn btn-primary" id="accept-cookies">J'accepte</button>
+						<button type="button" class="btn btn-secondary" id="decline-cookies">Je refuse</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
 		<footer>
 			<div class="footer-content">
 				<p>&copy; 2025 <span class="orbit">dead<span class="acsent">end</span>.</span>
 					Tous droits
 					réservés.</p>
-				<a href="admin.html" class="admin-link">Administration</a>
 			</div>
 		</footer>
 
 		<script src="js/api.js"></script>
 		<script src="js/auth.js"></script>
+		<script src="js/hamburger.js"></script>
 		<script>
-			document.addEventListener('DOMContentLoaded', function () {
+			document.addEventListener('DOMContentLoaded', async function () {
+				// Initialize Auth and update UI
+				await Auth.updateUI();
+				
+				// Setup modal switching event listeners
+				const switchToSignup = document.getElementById('switch-to-signup');
+				const switchToLogin = document.getElementById('switch-to-login');
+				
+				if (switchToSignup) {
+					switchToSignup.addEventListener('click', function(e) {
+						e.preventDefault();
+						Modal.close('login-modal');
+						Modal.open('signup-modal');
+					});
+				}
+				
+				if (switchToLogin) {
+					switchToLogin.addEventListener('click', function(e) {
+						e.preventDefault();
+						Modal.close('signup-modal');
+						Modal.open('login-modal');
+					});
+				}
+				
+				// Store job ID for post-login redirect
+				let pendingJobId = null;
+				
+				// Listen for successful login to redirect to job application
+				document.addEventListener('loginSuccess', function(e) {
+					if (pendingJobId) {
+						// Prevent the default redirect and go to job application instead
+						e.preventDefault();
+						window.location.href = `index.html?apply=${pendingJobId}`;
+					}
+				});
+				
+				// Override the login form handler for this page
+				const loginForm = document.getElementById('login-form');
+				if (loginForm) {
+					// Remove existing event listeners by cloning the element
+					const newLoginForm = loginForm.cloneNode(true);
+					loginForm.parentNode.replaceChild(newLoginForm, loginForm);
+					
+					// Add our custom login handler
+					newLoginForm.addEventListener('submit', async function(e) {
+						e.preventDefault();
+
+						const email = document.getElementById('login-email').value;
+						const password = document.getElementById('login-password').value;
+
+						try {
+							const response = await API.login(email, password);
+
+							// Store token and user data
+							localStorage.setItem('token', response.token);
+							localStorage.setItem('user', JSON.stringify(response.user));
+
+							Modal.closeAll();
+							
+							// Check if user was trying to apply
+							const wasTryingToApply = sessionStorage.getItem('pendingJobApplication');
+							sessionStorage.removeItem('pendingJobApplication');
+							
+							// If there's a pending job application, redirect to it
+							if (pendingJobId && wasTryingToApply) {
+								window.location.href = `index.html?apply=${pendingJobId}`;
+								return;
+							}
+							
+							// Otherwise, use default redirect logic
+							if (response.user.role === 'business' && response.user.company_id) {
+								window.location.href = 'business.html';
+							} else if (response.user.role === 'admin') {
+								window.location.href = 'admin.html';
+							} else {
+								window.location.reload();
+							}
+						} catch (error) {
+							alert('Erreur de connexion: ' + error.message);
+						}
+					});
+				}
+				
 				// Load the random job from sessionStorage
 				const randomJobData = sessionStorage.getItem('randomJob');
 				
@@ -128,11 +334,185 @@
 							if (e.target.classList.contains('apply-btn')) {
 								e.preventDefault();
 								const jobId = e.target.dataset.jobId;
-								// Redirect to main page with job ID for application
+								
+								// Check if user is authenticated
+								const token = localStorage.getItem('token');
+								if (!token) {
+									// User not logged in, store job ID and show apply options modal
+									pendingJobId = jobId;
+									Modal.open('apply-options-modal');
+									return;
+								}
+								
+								// User is logged in, redirect to main page with job ID for application
 								window.location.href = `index.html?apply=${jobId}`;
 							}
+						});
+						
+						// Handle apply options modal buttons
+						const loginToApplyBtn = document.getElementById('login-to-apply');
+						if (loginToApplyBtn) {
+							loginToApplyBtn.addEventListener('click', function() {
+								Modal.close('apply-options-modal');
+								sessionStorage.setItem('pendingJobApplication', 'true');
+								Modal.open('login-modal');
 							});
+						}
+						
+						const applyWithoutAccountBtn = document.getElementById('apply-without-account');
+						if (applyWithoutAccountBtn) {
+							applyWithoutAccountBtn.addEventListener('click', function() {
+								Modal.close('apply-options-modal');
+								// Show application form without account
+								showApplyFormWithoutAccount();
 							});
+						}
+						
+						// Cancel apply button
+						const cancelApplyBtn = document.getElementById('cancel-apply');
+						if (cancelApplyBtn) {
+							cancelApplyBtn.addEventListener('click', function() {
+								hideApplyForm();
+							});
+						}
+						
+						// Apply form submission
+						const applyForm = document.getElementById('apply-form');
+						if (applyForm) {
+							applyForm.addEventListener('submit', async function(e) {
+								e.preventDefault();
+								await submitApplication();
+							});
+						}
+						
+						// Close apply form on outside click
+						const applyFormContainer = document.getElementById('apply-form-container');
+						if (applyFormContainer) {
+							applyFormContainer.addEventListener('click', function(e) {
+								if (e.target === applyFormContainer) {
+									hideApplyForm();
+								}
+							});
+						}
+						
+						// Helper functions for application form
+						function showApplyFormWithoutAccount() {
+							const user = Auth.getCurrentUser();
+							
+							// Clear or pre-fill form fields
+							if (user) {
+								document.getElementById('applicant-name').value = user.full_name || '';
+								document.getElementById('applicant-email').value = user.email || '';
+								document.getElementById('applicant-phone').value = user.phone || '';
+							} else {
+								document.getElementById('applicant-name').value = '';
+								document.getElementById('applicant-email').value = '';
+								document.getElementById('applicant-phone').value = '';
+							}
+							document.getElementById('application-message').value = '';
+							
+							// Setup CV section
+							const cvSection = document.getElementById('cv-section');
+							const cvUploadSection = document.getElementById('cv-upload-section');
+							if (cvSection && cvUploadSection) {
+								cvSection.innerHTML = '<p>Veuillez télécharger votre CV ci-dessous.</p>';
+								cvUploadSection.style.display = 'block';
+							}
+							
+							// Mark form as without account
+							const form = document.getElementById('apply-form');
+							form.dataset.withoutAccount = 'true';
+							
+							// Show the form
+							document.getElementById('apply-form-container').style.display = 'flex';
+						}
+						
+						function hideApplyForm() {
+							document.getElementById('apply-form-container').style.display = 'none';
+							document.getElementById('apply-form').reset();
+							document.getElementById('cv-upload').value = '';
+							const form = document.getElementById('apply-form');
+							delete form.dataset.withoutAccount;
+						}
+						
+						async function submitApplication() {
+							const user = Auth.getCurrentUser();
+							const form = document.getElementById('apply-form');
+							const isWithoutAccount = form.dataset.withoutAccount === 'true';
+							
+							if (!pendingJobId) {
+								alert('Erreur: Aucun ID d\'offre trouvé. Veuillez réessayer.');
+								return;
+							}
+							
+							const name = document.getElementById('applicant-name').value.trim();
+							const email = document.getElementById('applicant-email').value.trim();
+							const phone = document.getElementById('applicant-phone').value.trim();
+							const message = document.getElementById('application-message').value;
+							const cvFile = document.getElementById('cv-upload').files[0];
+							
+							// Validation
+							if (!name || !email) {
+								alert('Veuillez remplir au minimum votre nom et votre email');
+								return;
+							}
+							
+							const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+							if (!emailRegex.test(email)) {
+								alert('Veuillez saisir un email valide');
+								return;
+							}
+							
+							if (isWithoutAccount && !cvFile) {
+								alert('Un CV est requis pour postuler sans compte');
+								return;
+							}
+							
+							// Validate CV file if provided
+							if (cvFile) {
+								if (cvFile.size > 5 * 1024 * 1024) {
+									alert('Le fichier CV ne doit pas dépasser 5MB');
+									return;
+								}
+								
+								const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+								if (!allowedTypes.includes(cvFile.type)) {
+									alert('Seuls les fichiers PDF, DOC et DOCX sont acceptés pour le CV');
+									return;
+								}
+							}
+							
+							try {
+								const formData = new FormData();
+								formData.append('ad_id', pendingJobId);
+								formData.append('message', message);
+								
+								if (isWithoutAccount) {
+									formData.append('name', name);
+									formData.append('email', email);
+									formData.append('phone', phone);
+								}
+								
+								if (cvFile) {
+									formData.append('cv', cvFile);
+								}
+								
+								const response = await API.submitApplication(formData);
+								
+								alert('Candidature envoyée avec succès !');
+								hideApplyForm();
+								
+								// Optionally redirect to index
+								setTimeout(() => {
+									window.location.href = 'index.html';
+								}, 1500);
+								
+							} catch (error) {
+								console.error('Error submitting application:', error);
+								alert('Erreur lors de l\'envoi de la candidature: ' + error.message);
+							}
+						}
+					});
 		</script>
 	</body>
 </html>

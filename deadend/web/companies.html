@@ -1,269 +1,293 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Entreprises - DeadEnd</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbit&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-    <header>
-        <nav>
-            <a href="index.html" class="logo">dead<span class="acsent">end</span>.</a>
-            <ul>
-                <li><a href="companies.html" class="entreprise-nav-link active">Entreprises</a></li>
-                <li><a href="about.html">À propos</a></li>
-                <li><a href="premium.html">Premium</a></li>
-                <li><a href="profile.html" id="profile-link" style="display: none;">Profil</a></li>
-                <li><a href="#" id="signup-link" class="modal-trigger">Inscription</a></li>
-                <li><a href="#" id="login-link" class="modal-trigger">Connexion</a></li>
-                <li><a href="admin.html" id="admin-link" style="display: none;">Admin</a></li>
-                <li><button id="logout-btn" class="btn btn-secondary" style="display: none;">Déconnexion</button></li>
-            </ul>
-        </nav>
-    </header>
 
-    <main class="container">
-        <!-- Hero Section -->
-        <section class="entreprise-hero">
-            <h1>👔 Gestion d'Entreprise</h1>
-            <p>Déposez vos offres d'emploi, gérez vos candidatures et trouvez les meilleurs talents</p>
-        </section>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Entreprises - DeadEnd</title>
+		<link rel="icon" type="image/png" href="../../public/favi.png">
+		<link rel="stylesheet" href="css/styles.css">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Orbit&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	</head>
 
-        <!-- Features Grid -->
-        <section class="entreprise-features">
-            <div class="feature-card">
-                <div class="feature-icon">📋</div>
-                <h3 class="feature-title">Gestion des Offres</h3>
-                <p class="feature-desc">Créez, modifiez et gérez vos offres d'emploi en toute simplicité avec notre interface intuitive.</p>
-            </div>
+	<body>
+		<header>
+			<nav>
+				<a href="index.html" class="logo">dead<span class="acsent">end</span>.</a>
+				<button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle menu">
+					<span class="hamburger-line"></span>
+					<span class="hamburger-line"></span>
+					<span class="hamburger-line"></span>
+				</button>
+				<ul id="nav-menu">
+					<li><a href="companies.html" class="entreprise-nav-link active">Entreprises</a></li>
+					<li><a href="about.html">À propos</a></li>
+					<li><a href="premium.html">Premium</a></li>
+					<li><a href="profile.html" id="profile-link" style="display: none;">Profil</a></li>
+					<li><a href="business.html" id="business-link" style="display: none;">Votre
+						Entreprise</a></li>
+					<li><a href="#" id="signup-link" class="modal-trigger">Inscription</a></li>
+					<li><a href="#" id="login-link" class="modal-trigger">Connexion</a></li>
+					<li><a href="admin.html" id="admin-link" style="display: none;">Admin</a></li>
+					<li><button id="logout-btn" class="btn btn-secondary" style="display: none;">Déconnexion</button></li>
+				</ul>
+			</nav>
+		</header>
 
-            <div class="feature-card">
-                <div class="feature-icon">👥</div>
-                <h3 class="feature-title">Candidatures</h3>
-                <p class="feature-desc">Consultez et gérez les candidatures reçues pour vos postes avec un système de suivi détaillé.</p>
-            </div>
+		<main class="container">
+			<!-- Hero Section -->
+			<section class="entreprise-hero">
+				<h1>👔 Gestion d'Entreprise</h1>
+				<p>Déposez vos offres d'emploi, gérez vos candidatures et trouvez les meilleurs talents</p>
+			</section>
 
-            <div class="feature-card">
-                <div class="feature-icon">📊</div>
-                <h3 class="feature-title">Analytics</h3>
-                <p class="feature-desc">Suivez les performances de vos offres et analysez les tendances de recrutement.</p>
-            </div>
-        </section>
+			<!-- Features Grid -->
+			<section class="entreprise-features">
+				<div class="feature-card">
+					<div class="feature-icon">📋</div>
+					<h3 class="feature-title">Gestion des Offres</h3>
+					<p class="feature-desc">Créez, modifiez et gérez vos offres d'emploi en toute simplicité
+						avec notre interface intuitive.</p>
+				</div>
 
-        <!-- Login Section -->
-        <section class="entreprise-login-section">
-            <h2>🔑 Accès Entreprise</h2>
-            <p>Connectez-vous à votre espace employeur pour gérer vos offres et candidatures</p>
-            <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
-                <button class="entreprise-btn" id="company-signup-btn">
-                    Créer un compte entreprise
-                </button>
-                <button class="entreprise-btn" id="company-login-btn">
-                    Se connecter
-                </button>
-            </div>
-        </section>
-    </main>
+				<div class="feature-card">
+					<div class="feature-icon">👥</div>
+					<h3 class="feature-title">Candidatures</h3>
+					<p class="feature-desc">Consultez et gérez les candidatures reçues pour vos postes avec
+						un système de suivi détaillé.</p>
+				</div>
 
-    <!-- Login Modal -->
-    <div class="modal" id="login-modal">
-        <div class="modal-content">
-            <span class="modal-close" data-modal="login-modal">&times;</span>
-            <h2>Connexion</h2>
-            <form id="login-form">
-                <div class="form-group">
-                    <label for="login-email">Adresse email</label>
-                    <input type="email" id="login-email" required>
-                </div>
-                <div class="form-group">
-                    <label for="login-password">Mot de passe</label>
-                    <input type="password" id="login-password" required>
-                </div>
-                <button type="submit" class="btn btn-primary">Se connecter</button>
-                <p class="modal-switch">Pas encore de compte ? <a href="#" id="switch-to-signup">S'inscrire</a></p>
-            </form>
-        </div>
-    </div>
+				<div class="feature-card">
+					<div class="feature-icon">📊</div>
+					<h3 class="feature-title">Analytics</h3>
+					<p class="feature-desc">Suivez les performances de vos offres et analysez les tendances
+						de recrutement.</p>
+				</div>
+			</section>
 
-    <!-- Signup Modal -->
-    <div class="modal" id="signup-modal">
-        <div class="modal-content">
-            <span class="modal-close" data-modal="signup-modal">&times;</span>
-            <h2>Inscription</h2>
-            <form id="signup-form">
-                <div class="form-group">
-                    <label for="signup-fullname">Nom complet</label>
-                    <input type="text" id="signup-fullname" required>
-                </div>
-                <div class="form-group">
-                    <label for="signup-email">Adresse email</label>
-                    <input type="email" id="signup-email" required>
-                </div>
-                <div class="form-group">
-                    <label for="signup-phone">Téléphone</label>
-                    <input type="tel" id="signup-phone">
-                </div>
-                <div class="form-group">
-                    <label for="signup-password">Mot de passe</label>
-                    <input type="password" id="signup-password" required>
-                </div>
-                <div class="form-group">
-                    <label for="signup-confirm">Confirmer le mot de passe</label>
-                    <input type="password" id="signup-confirm" required>
-                </div>
-                <button type="submit" class="btn btn-primary">S'inscrire</button>
-                <p class="modal-switch">Déjà un compte ? <a href="#" id="switch-to-login">Se connecter</a></p>
-            </form>
-        </div>
-    </div>
+			<!-- Login Section -->
+			<section class="entreprise-login-section">
+				<h2>🔑 Accès Entreprise</h2>
+				<p>Connectez-vous à votre espace employeur pour gérer vos offres et candidatures</p>
+				<div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+					<button class="entreprise-btn" id="company-signup-btn">
+						Créer un compte entreprise
+					</button>
+					<button class="entreprise-btn" id="company-login-btn">
+						Se connecter
+					</button>
+				</div>
+			</section>
+		</main>
 
-    <!-- Business Signup Modal -->
-    <div class="modal" id="business-signup-modal">
-        <div class="modal-content">
-            <span class="modal-close" data-modal="business-signup-modal">&times;</span>
-            <h2>Créer un compte entreprise</h2>
-            <form id="business-signup-form">
-                <h3 style="margin-bottom:1rem;font-size:1.1rem;color:#666;">Informations de l'entreprise</h3>
-                <div class="form-group">
-                    <label for="business-company-name">Nom de l'entreprise</label>
-                    <input type="text" id="business-company-name" required>
-                </div>
-                <div class="form-group">
-                    <label for="business-company-city">Ville</label>
-                    <input type="text" id="business-company-city" required>
-                </div>
-                <div class="form-group">
-                    <label for="business-company-website">Site web (optionnel)</label>
-                    <input type="url" id="business-company-website" placeholder="https://example.com">
-                </div>
-                
-                <h3 style="margin:1.5rem 0 1rem 0;font-size:1.1rem;color:#666;">Compte administrateur</h3>
-                <div class="form-group">
-                    <label for="business-admin-name">Nom du responsable</label>
-                    <input type="text" id="business-admin-name" required>
-                </div>
-                <div class="form-group">
-                    <label for="business-admin-email">Email professionnel</label>
-                    <input type="email" id="business-admin-email" required>
-                </div>
-                <div class="form-group">
-                    <label for="business-admin-phone">Téléphone</label>
-                    <input type="tel" id="business-admin-phone">
-                </div>
-                <div class="form-group">
-                    <label for="business-admin-password">Mot de passe</label>
-                    <input type="password" id="business-admin-password" required>
-                </div>
-                <div class="form-group">
-                    <label for="business-admin-confirm">Confirmer le mot de passe</label>
-                    <input type="password" id="business-admin-confirm" required>
-                </div>
-                <button type="submit" class="btn btn-primary">Créer le compte entreprise</button>
-                <p class="modal-switch">Déjà un compte ? <a href="#" id="switch-to-business-login">Se connecter</a></p>
-            </form>
-        </div>
-    </div>
+		<!-- Login Modal -->
+		<div class="modal" id="login-modal">
+			<div class="modal-content">
+				<span class="modal-close" data-modal="login-modal">&times;</span>
+				<h2>Connexion</h2>
+				<form id="login-form">
+					<div class="form-group">
+						<label for="login-email">Adresse email</label>
+						<input type="email" id="login-email" required>
+					</div>
+					<div class="form-group">
+						<label for="login-password">Mot de passe</label>
+						<input type="password" id="login-password" required>
+					</div>
+					<button type="submit" class="btn btn-primary">Se connecter</button>
+					<p class="modal-switch">Pas encore de compte ? <a href="#" id="switch-to-signup">S'inscrire</a></p>
+				</form>
+			</div>
+		</div>
 
-    <!-- Cookie Policy Modal -->
-    <div class="modal" id="cookie-modal">
-        <div class="modal-content">
-            <div class="cookie-content">
-                <p>🍪 <strong>Nous utilisons des cookies.</strong> Pas les bons, pas ceux au chocolat, mais les petits fichiers agaçants qui s'incrustent dans votre navigateur. Ils ne servent à rien d'utile, mais ils nous donnent l'illusion de faire comme les vrais sites. En continuant à utiliser <span class="orbit">dead<span class="acsent">end</span>.</span>, vous acceptez que votre vie privée prenne une petite claque… mais promis, on n'a pas le temps d'espionner qui que ce soit.</p>
-                <div class="cookie-actions">
-                    <button type="button" class="btn btn-primary" id="accept-cookies">J'accepte</button>
-                    <button type="button" class="btn btn-secondary" id="decline-cookies">Je refuse</button>
-                </div>
-            </div>
-        </div>
-    </div>
+		<!-- Signup Modal -->
+		<div class="modal" id="signup-modal">
+			<div class="modal-content">
+				<span class="modal-close" data-modal="signup-modal">&times;</span>
+				<h2>Inscription</h2>
+				<form id="signup-form">
+					<div class="form-group">
+						<label for="signup-fullname">Nom complet</label>
+						<input type="text" id="signup-fullname" required>
+					</div>
+					<div class="form-group">
+						<label for="signup-email">Adresse email</label>
+						<input type="email" id="signup-email" required>
+					</div>
+					<div class="form-group">
+						<label for="signup-phone">Téléphone</label>
+						<input type="tel" id="signup-phone">
+					</div>
+					<div class="form-group">
+						<label for="signup-password">Mot de passe</label>
+						<input type="password" id="signup-password" required>
+					</div>
+					<div class="form-group">
+						<label for="signup-confirm">Confirmer le mot de passe</label>
+						<input type="password" id="signup-confirm" required>
+					</div>
+					<button type="submit" class="btn btn-primary">S'inscrire</button>
+					<p class="modal-switch">Déjà un compte ? <a href="#" id="switch-to-login">Se
+							connecter</a></p>
+				</form>
+			</div>
+		</div>
 
-    <footer>
-        <div class="footer-content">
-            <p>&copy; 2024 <span class="orbit">dead<span class="acsent">end</span>.</span> Tous droits réservés.</p>
-            <a href="admin.html" class="admin-link">Administration</a>
-        </div>
-    </footer>
+		<!-- Business Signup Modal -->
+		<div class="modal" id="business-signup-modal">
+			<div class="modal-content">
+				<span class="modal-close" data-modal="business-signup-modal">&times;</span>
+				<h2>Créer un compte entreprise</h2>
+				<form id="business-signup-form">
+					<h3 style="margin-bottom:1rem;font-size:1.1rem;color:#666;">Informations de l'entreprise</h3>
+					<div class="form-group">
+						<label for="business-company-name">Nom de l'entreprise</label>
+						<input type="text" id="business-company-name" required>
+					</div>
+					<div class="form-group">
+						<label for="business-company-city">Ville</label>
+						<input type="text" id="business-company-city" required>
+					</div>
+					<div class="form-group">
+						<label for="business-company-website">Site web (optionnel)</label>
+						<input type="url" id="business-company-website" placeholder="https://example.com">
+					</div>
 
-    <script src="js/api.js"></script>
-    <script src="js/auth.js"></script>
-    <script>
-        // Add click handlers for company buttons
-        document.addEventListener('DOMContentLoaded', function() {
-            const companyLoginBtn = document.getElementById('company-login-btn');
-            const companySignupBtn = document.getElementById('company-signup-btn');
-            
-            if (companyLoginBtn) {
-                companyLoginBtn.addEventListener('click', function() {
-                    Modal.open('login-modal');
-                });
-            }
+					<h3 style="margin:1.5rem 0 1rem 0;font-size:1.1rem;color:#666;">Compte administrateur</h3>
+					<div class="form-group">
+						<label for="business-admin-name">Nom du responsable</label>
+						<input type="text" id="business-admin-name" required>
+					</div>
+					<div class="form-group">
+						<label for="business-admin-email">Email professionnel</label>
+						<input type="email" id="business-admin-email" required>
+					</div>
+					<div class="form-group">
+						<label for="business-admin-phone">Téléphone</label>
+						<input type="tel" id="business-admin-phone">
+					</div>
+					<div class="form-group">
+						<label for="business-admin-password">Mot de passe</label>
+						<input type="password" id="business-admin-password" required>
+					</div>
+					<div class="form-group">
+						<label for="business-admin-confirm">Confirmer le mot de passe</label>
+						<input type="password" id="business-admin-confirm" required>
+					</div>
+					<button type="submit" class="btn btn-primary">Créer le compte entreprise</button>
+					<p class="modal-switch">Déjà un compte ? <a href="#" id="switch-to-business-login">Se
+							connecter</a></p>
+				</form>
+			</div>
+		</div>
 
-            if (companySignupBtn) {
-                companySignupBtn.addEventListener('click', function() {
-                    Modal.open('business-signup-modal');
-                });
-            }
+		<!-- Cookie Policy Modal -->
+		<div class="modal" id="cookie-modal">
+			<div class="modal-content">
+				<div class="cookie-content">
+					<p>🍪 <strong>Nous utilisons des cookies.</strong>
+						Pas les bons, pas ceux au chocolat,
+						mais les petits fichiers agaçants qui s'incrustent dans votre navigateur. Ils ne
+						servent à rien d'utile, mais ils nous donnent l'illusion de faire comme les
+						vrais sites. En continuant à utiliser <span class="orbit">dead<span class="acsent">end</span>.</span>, vous acceptez que votre vie
+						privée prenne une petite claque… mais promis, on n'a pas le temps d'espionner
+						qui que ce soit.</p>
+					<div class="cookie-actions">
+						<button type="button" class="btn btn-primary" id="accept-cookies">J'accepte</button>
+						<button type="button" class="btn btn-secondary" id="decline-cookies">Je
+							refuse</button>
+					</div>
+				</div>
+			</div>
+		</div>
 
-            // Switch from business signup to login
-            const switchToBusinessLogin = document.getElementById('switch-to-business-login');
-            if (switchToBusinessLogin) {
-                switchToBusinessLogin.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    Modal.close('business-signup-modal');
-                    Modal.open('login-modal');
-                });
-            }
+		<footer>
+			<div class="footer-content">
+				<p>&copy; 2025 <span class="orbit">dead<span class="acsent">end</span>.</span>
+					Tous droits
+					réservés.</p>
+			</div>
+		</footer>
 
-            // Handle business signup form
-            const businessSignupForm = document.getElementById('business-signup-form');
-            if (businessSignupForm) {
-                businessSignupForm.addEventListener('submit', async function(e) {
-                    e.preventDefault();
-
-                    const password = document.getElementById('business-admin-password').value;
-                    const confirmPassword = document.getElementById('business-admin-confirm').value;
-
-                    if (password !== confirmPassword) {
-                        alert('Les mots de passe ne correspondent pas');
-                        return;
-                    }
-
-                    const businessData = {
-                        company: {
-                            name: document.getElementById('business-company-name').value,
-                            city: document.getElementById('business-company-city').value,
-                            website: document.getElementById('business-company-website').value || null
-                        },
-                        user: {
-                            full_name: document.getElementById('business-admin-name').value,
-                            email: document.getElementById('business-admin-email').value,
-                            phone: document.getElementById('business-admin-phone').value,
-                            password: password
-                        }
-                    };
-
-                    try {
-                        const response = await API.createBusinessAccount(businessData);
-                        
-                        // Store token and user data
-                        localStorage.setItem('token', response.token);
-                        localStorage.setItem('user', JSON.stringify(response.user));
-
-                        Modal.closeAll();
-                        alert('Compte entreprise créé avec succès!');
-                        
-                        // Redirect to business dashboard
-                        window.location.href = 'business.html';
-                    } catch (error) {
-                        alert('Erreur lors de la création du compte: ' + error.message);
-                    }
-                });
-            }
-        });
-    </script>
-</body>
+		<script src="js/api.js"></script>
+		<script src="js/auth.js"></script>
+		<script src="js/hamburger.js"></script>
+		<script>
+			// Add click handlers for company buttons
+			document.addEventListener('DOMContentLoaded', function () {
+				const companyLoginBtn = document.getElementById('company-login-btn');
+				const companySignupBtn = document.getElementById('company-signup-btn');
+				
+				if (companyLoginBtn) {
+					companyLoginBtn.addEventListener('click', function () {
+						Modal.open('login-modal');
+						});
+					}
+					
+					if (companySignupBtn) {
+						companySignupBtn.addEventListener('click', function () {
+							Modal.open('business-signup-modal');
+							});
+						}
+						
+						// Switch from business signup to login
+						const switchToBusinessLogin = document.getElementById('switch-to-business-login');
+						if (switchToBusinessLogin) {
+							switchToBusinessLogin.addEventListener('click', function (e) {
+								e.preventDefault();
+								Modal.close('business-signup-modal');
+								Modal.open('login-modal');
+								});
+							}
+							
+							// Handle business signup form
+							const businessSignupForm = document.getElementById('business-signup-form');
+							if (businessSignupForm) {
+								businessSignupForm.addEventListener('submit', async function (e) {
+									e.preventDefault();
+									
+									const password = document.getElementById('business-admin-password').value;
+									const confirmPassword = document.getElementById('business-admin-confirm').value;
+									
+									if (password !== confirmPassword) {
+										alert('Les mots de passe ne correspondent pas');
+										return;
+									}
+									
+									const businessData = {
+										company: {
+											name: document.getElementById('business-company-name').value,
+											city: document.getElementById('business-company-city').value,
+											website: document.getElementById('business-company-website').value || null
+											},
+											user: {
+												full_name: document.getElementById('business-admin-name').value,
+												email: document.getElementById('business-admin-email').value,
+												phone: document.getElementById('business-admin-phone').value,
+												password: password
+											}
+											};
+											
+											try {
+												const response = await API.createBusinessAccount(businessData);
+												
+												// Store token and user data
+												localStorage.setItem('token', response.token);
+												localStorage.setItem('user', JSON.stringify(response.user));
+												
+												Modal.closeAll();
+												alert('Compte entreprise créé avec succès!');
+												
+												// Redirect to business dashboard
+												window.location.href = 'business.html';
+												} catch (error) {
+													alert('Erreur lors de la création du compte: ' + error.message);
+												}
+												});
+											}
+											});
+		</script>
+	</body>
 </html>

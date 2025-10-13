@@ -1,217 +1,335 @@
-# DeadEnd - Job Board Application
-![Alt Text](./public/landscape.gif)
-[deadend.confjuzen.com](https://deadend.confjuzen.com)
+# DeadEnd - Modern Job Board Platform
 
-## T-WEB-501 Piscine Epitech
 
-DeadEnd is a modern job board application built with vanilla HTML, CSS, JavaScript, Node.js, Express, and PostgreSQL, following the Epitech Piscine WEB requirements.
+[![DeadEnd](./public/add.gif)](https://deadend.confjuzen.com)
 
-## 🚀 Features
 
-- **Job Listings**: Browse available job offers with pagination
-- **Job Details**: AJAX-powered detailed view without page reload
-- **User Authentication**: Login/signup with JWT tokens
-- **Job Applications**: Submit applications to job offers
-- **Admin Panel**: Full CRUD operations for jobs, users, companies, and applications
-- **Responsive Design**: Mobile-friendly interface
+## 📋 Overview
 
-## 📋 Prerequisites
+DeadEnd is a comprehensive job board application developed as part of the **T-WEB-501 Epitech Piscine** project. This full-stack web platform connects job seekers with employers through an intuitive interface, featuring robust user management, job listings, application tracking, and a complete administrative backend.
 
+## ✨ Key Features
+
+### 🔐 **User Authentication & Authorization**
+- Secure JWT-based authentication system
+- User registration and login
+- Role-based access control (User/Admin)
+- Password encryption and security
+
+### 🏢 **Company Management**
+- Partner company profiles
+- Company information management
+- Logo and branding support
+- Contact information management
+
+### 📋 **Job Listings & Applications**
+- Comprehensive job posting system
+- Advanced job search and filtering
+- AJAX-powered job details (no page reload)
+- Application submission with CV upload
+- Application status tracking (Pending/Accepted/Rejected)
+
+### 👨‍💼 **Administrative Dashboard**
+- Complete admin panel with tabbed interface
+- User management (CRUD operations)
+- Company management (CRUD operations)
+- Job advertisement management (CRUD operations)
+- Application management and status updates
+- Real-time statistics and metrics
+
+### 📊 **Admin Logging System**
+- Comprehensive audit trail for all admin actions
+- Real-time activity monitoring
+- Advanced filtering and search capabilities
+- Statistical reports and analytics
+- Individual log entry management
+
+### 📱 **Responsive Design**
+- Mobile-first responsive design
+- Modern, clean user interface
+- Intuitive navigation and user experience
+- Cross-browser compatibility
+
+## 🛠 Technology Stack
+
+### **Backend**
+- **Node.js** - Runtime environment
+- **Express.js** - Web application framework
+- **SQLite** - Database (with PostgreSQL compatibility)
+- **JWT** - Authentication tokens
+- **Bcrypt** - Password hashing
+- **Multer** - File upload handling
+
+### **Frontend**
+- **Vanilla HTML5, CSS3, JavaScript** - No framework dependencies
+- **AJAX** - Dynamic content loading
+- **CSS Grid & Flexbox** - Responsive layouts
+- **Modern ES6+** - JavaScript features
+
+### **Development Tools**
+- **npm** - Package management
+- **Git** - Version control
+- **RESTful API** - Clean API design
+
+## 🚀 Installation & Setup
+
+### **Prerequisites**
 - Node.js (v14 or higher)
-- PostgreSQL (v12 or higher)
-- npm or yarn
+- npm or yarn package manager
+- Git (for version control)
 
-## 🛠️ Installation & Setup
-
-### 1. Database Setup
-
+### **1. Clone the Repository**
 ```bash
-# Create PostgreSQL database
-createdb deadend
-
-# Run schema
-psql -d deadend -f server/sql/schema.sql
-
-# Seed with sample data
-psql -d deadend -f server/sql/seed.sql
+git clone <repository-url>
+cd T-WEB-501-NCE_15
 ```
 
-### 2. Backend Setup
-
+### **2. Install Dependencies**
 ```bash
-# Navigate to server directory
-cd deadend/server
-
-# Install dependencies
 npm install
+```
 
-# Start the server
+This will install all required packages including:
+- Express.js for the web server
+- SQLite3 for database operations
+- JWT for authentication
+- Multer for file uploads
+- bcryptjs for password hashing
+
+### **3. Database Setup**
+The SQLite database (`deadend.db`) is automatically created with all necessary tables:
+- `users` - User accounts and profiles
+- `companies` - Company information
+- `ads` - Job advertisements
+- `applications` - Job applications
+- `admin_logs` - Administrative action logs
+
+### **4. Start the Server**
+```bash
 npm start
 ```
 
-The server will run on `http://localhost:3001`
+The server will start on **http://localhost:3000**
 
-### 3. Frontend Setup
+## 🔑 Admin Access
 
-The frontend files are static and can be served by any web server. You can:
+### **Default Administrator Credentials**
+- **Email:** `admin@deadend.com`
+- **Password:** `kali`
 
-- Open `web/index.html` directly in a browser (for development)
-- Use a local server like Live Server in VS Code
-- Host the files on any web server
+### **How to Access Admin Panel**
+1. Login with the admin credentials above
+2. Click the orange **"Admin"** button in the navigation bar
+3. You'll be redirected to the administrative dashboard
+
+## 📊 Administrative Dashboard
+
+### **Dashboard Sections**
+
+#### 📈 **Overview Tab**
+- System-wide statistics and metrics
+- Recent activity summary
+- Key performance indicators
+
+#### 👥 **Users Management**
+- View all registered users
+- Create new user accounts
+- Edit user information and roles
+- Delete user accounts
+- Role management (User/Admin)
+
+#### 🏢 **Companies Management**
+- Manage partner companies
+- Add new companies
+- Edit company information
+- Remove companies from the platform
+
+#### 📋 **Job Advertisements**
+- Create new job postings
+- Edit existing advertisements
+- Delete job listings
+- Manage job details and requirements
+
+#### 📝 **Applications Management**
+- View all job applications
+- Change application status (Pending → Accepted/Rejected)
+- Download submitted CVs
+- Track application history
+
+#### 🔍 **System Logs**
+- Access via "Logs Système" section
+- Real-time search and filtering
+- Admin activity statistics
+- Individual log management
+
+## 🏗 Project Structure
+
+```
+T-WEB-501-NCE_15/
+├── server/                 # Backend server code
+│   ├── routes/            # API route handlers
+│   │   ├── admin-logs.js  # Admin logging endpoints
+│   │   ├── auth.js        # Authentication routes
+│   │   ├── ads.js         # Job advertisement routes
+│   │   ├── applications.js # Application management
+│   │   ├── companies.js   # Company management
+│   │   └── users.js       # User management
+│   ├── middleware/        # Custom middleware
+│   ├── db.js             # Database configuration
+│   ├── logger.js         # Admin logging system
+│   └── app.js            # Main server application
+├── public/               # Frontend static files
+│   ├── css/             # Stylesheets
+│   ├── js/              # Client-side JavaScript
+│   ├── images/          # Static images
+│   └── *.html           # HTML pages
+├── deadend.db           # SQLite database
+├── package.json         # Project dependencies
+├── test-logs.js         # Admin logs testing script
+└── README.md           # Project documentation
+```
 
 ## 🔧 Configuration
 
-### Environment Variables (.env)
+### **Server Configuration**
+- **Port:** 3000 (default, configurable in code)
+- **Database:** SQLite (local file-based)
+- **JWT Secret:** Configured in server code
+- **File Upload:** CV and document storage
 
-```env
-DATABASE_URL=postgres://postgres:postgres@localhost:5432/deadend
-JWT_SECRET=change-this-secret
-PORT=3001
+### **Database Schema**
+The database includes:
+- Foreign key relationships
+- Performance indexes
+- Data integrity constraints
+- Automatic table creation on startup
+
+## 🔒 Security Features
+
+- **JWT Authentication** - Secure token-based authentication
+- **Password Hashing** - bcrypt encryption for passwords
+- **Admin Middleware** - Protection for admin-only endpoints
+- **Input Validation** - Server-side data validation
+- **Audit Logging** - Complete admin action tracking
+- **Role-Based Access** - User/Admin permission system
+
+## 🐛 Development & Debugging
+
+### **Server Logs**
+Detailed logs are displayed in the server console:
+- Service startup information
+- Database errors and warnings
+- API request logging
+- Admin action tracking
+
+### **Database Inspection**
+```bash
+# Access SQLite database directly
+sqlite3 deadend.db
+
+# View database schema
+.schema
+
+# List all tables
+.tables
+
+# Query specific data
+SELECT * FROM users LIMIT 10;
 ```
 
-### Default Admin Account
-
-- **Email**: admin@deadend.com
-- **Password**: admin123
-
-## 📁 Project Structure
-
-```
-deadend/
-├── server/
-│   ├── .env
-│   ├── package.json
-│   ├── app.js                 # Main server file
-│   ├── db.js                  # Database connection
-│   ├── auth.js                # Authentication utilities
-│   ├── middleware.js          # Auth middleware
-│   ├── sql/
-│   │   ├── schema.sql         # Database schema
-│   │   └── seed.sql           # Sample data
-│   └── routes/
-│       ├── ads.js             # Job ads routes
-│       ├── applications.js    # Applications routes
-│       ├── auth.js            # Auth routes
-│       ├── companies.js       # Companies routes
-│       └── users.js           # Users routes
-└── web/
-    ├── index.html             # Main job listings page
-    ├── login.html             # Login page
-    ├── signup.html            # Registration page
-    ├── admin.html             # Admin panel
-    ├── css/
-    │   └── styles.css         # Main stylesheet
-    └── js/
-        ├── api.js             # API communication
-        ├── auth.js            # Authentication handling
-        ├── main.js            # Main page logic
-        └── admin.js           # Admin panel logic
+### **Testing**
+```bash
+# Run admin logs test script
+node test-logs.js
 ```
 
-## 🔗 API Endpoints
+## 📝 API Documentation
 
-### Authentication
-- `POST /api/auth/login` - User login
-- `POST /api/auth/signup` - User registration
+### **Public Endpoints**
+- `POST /api/auth/login` - User authentication
+- `POST /api/auth/register` - User registration
+- `GET /api/ads` - Retrieve job listings
 
-### Job Ads
-- `GET /api/ads` - Get all ads (paginated)
-- `GET /api/ads/:id` - Get specific ad
-- `POST /api/ads` - Create ad (admin only)
-- `PUT /api/ads/:id` - Update ad (admin only)
-- `DELETE /api/ads/:id` - Delete ad (admin only)
+### **Admin Endpoints** (Protected)
+- `GET /api/admin/users` - List all users
+- `POST /api/admin/users` - Create new user
+- `PUT /api/admin/users/:id` - Update user
+- `DELETE /api/admin/users/:id` - Delete user
+- `GET /api/admin/companies` - List companies
+- `POST /api/admin/companies` - Create company
+- `PUT /api/admin/companies/:id` - Update company
+- `DELETE /api/admin/companies/:id` - Delete company
+- `GET /api/admin/ads` - List job advertisements
+- `POST /api/admin/ads` - Create job ad
+- `PUT /api/admin/ads/:id` - Update job ad
+- `DELETE /api/admin/ads/:id` - Delete job ad
+- `GET /api/admin/applications` - List applications
+- `PUT /api/admin/applications/:id` - Update application status
+- `GET /api/admin/logs` - Retrieve admin logs
+- `DELETE /api/admin/logs/:id` - Delete log entry
 
-### Applications
-- `GET /api/applications` - Get applications
-- `POST /api/applications` - Create application
-- `PUT /api/applications/:id` - Update application status (admin only)
-- `DELETE /api/applications/:id` - Delete application (admin only)
+## 🎯 Usage Guide
 
-### Users
-- `GET /api/users` - Get all users (admin only)
-- `GET /api/users/profile` - Get current user profile
-- `PUT /api/users/:id` - Update user (admin only)
-- `DELETE /api/users/:id` - Delete user (admin only)
+### **For Regular Users**
+1. Register/Login to your account
+2. Browse available job listings
+3. View detailed job information
+4. Submit applications with your CV
+5. Track your application status
 
-### Companies
-- `GET /api/companies` - Get all companies
-- `GET /api/companies/:id` - Get specific company
-- `POST /api/companies` - Create company (admin only)
-- `PUT /api/companies/:id` - Update company (admin only)
-- `DELETE /api/companies/:id` - Delete company (admin only)
+### **For Administrators**
+1. Login with admin credentials
+2. Access the admin dashboard via the orange "Admin" button
+3. Manage users, companies, and job listings
+4. Review and update job applications
+5. Monitor system activity through logs
 
-### Health Check
-- `GET /api/health` - Database connection status
+## 🚨 Troubleshooting
 
-## 🎯 Usage
+### **Common Issues**
 
-### For Users
+**Server won't start:**
+- Check if port 3000 is available
+- Verify Node.js installation
+- Check for missing dependencies with `npm install`
 
-1. **Browse Jobs**: Visit the main page to see available job offers
-2. **View Details**: Click "Learn more" for detailed job information
-3. **Apply**: Click "Apply" and fill out the application form
-4. **Authentication**: Create an account or login to apply for jobs
+**Database connection errors:**
+- Ensure SQLite database file exists
+- Check file permissions on `deadend.db`
+- Verify database schema creation
 
-### For Admins
+**Admin access issues:**
+- Confirm admin credentials (`admin@deadend.com` / `kali`)
+- Check browser console for JavaScript errors
+- Verify JWT token validity
 
-1. **Login**: Use admin credentials or login as admin user
-2. **Admin Panel**: Access the admin panel via the "Admin" link
-3. **Manage Content**:
-   - Create, edit, and delete job ads
-   - Review and update application statuses
-   - Manage users and companies
-4. **Pagination**: Navigate through large datasets with pagination
+**File upload problems:**
+- Check server file permissions
+- Verify upload directory exists
+- Ensure sufficient disk space
 
-## 🔐 Security Features
+## 🔄 Recent Updates
 
-- JWT-based authentication
-- Password hashing with bcrypt
-- Role-based access control (user/admin)
-- Input validation and sanitization
-- CORS enabled for cross-origin requests
+- ✅ Complete administrative system implementation
+- ✅ Comprehensive admin logging and audit system
+- ✅ Modern responsive dashboard interface
+- ✅ Enhanced security with JWT authentication
+- ✅ Complete application lifecycle management
+- ✅ Real-time statistics and reporting
 
-## 🚀 Development
+## 📞 Support & Contact
 
-### Testing the Application
-
-1. **Manual Testing**:
-   - Create test user accounts
-   - Post job applications
-   - Test admin functionality
-   - Verify responsive design
-
-2. **API Testing**:
-   ```bash
-   # Test health endpoint
-   curl http://localhost:3001/api/health
-
-   # Get job ads
-   curl http://localhost:3001/api/ads
-
-   # Test authentication (replace with actual token)
-   curl -H "Authorization: Bearer YOUR_TOKEN" http://localhost:3001/api/users/profile
-   ```
-
-### Code Quality
-
-- **Clean Code**: No comments, proper indentation
-- **Error Handling**: Comprehensive error management
-- **Responsive Design**: Mobile-first approach
-- **Accessibility**: Semantic HTML and proper ARIA labels
-
-## 📊 Database Schema
-
-### Tables
-- **companies**: Company information
-- **users**: User accounts and profiles
-- **ads**: Job advertisements
-- **applications**: Job applications
-- **application_emails**: Application logs
-
-## 🤝 Contributing
-
-This project follows Epitech Piscine WEB (T-WEB-501) guidelines and is designed to be a complete, functional job board application.
+For technical issues or questions:
+1. Check server console logs for error messages
+2. Inspect the SQLite database with a database browser
+3. Verify file permissions and paths
+4. Restart the server if needed
 
 ## 📄 License
 
-MIT License - see LICENSE file for details
+This project was developed as part of the **T-WEB-501 Epitech Piscine** curriculum.
+
+---
+
+**Built with ❤️ for modern job matching**
+*Epitech Piscine T-WEB-501 Project*

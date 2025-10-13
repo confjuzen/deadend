@@ -1,137 +1,156 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Votre Entreprise - DeadEnd</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbit&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-</head>
-<body>
-  <header>
-    <nav>
-      <a href="index.html" class="logo">dead<span class="acsent">end</span>.</a>
-      <ul>
-        <li><a href="companies.html" class="entreprise-nav-link">Entreprises</a></li>
-        <li><a href="about.html">À propos</a></li>
-        <li><a href="premium.html">Premium</a></li>
-        <li><a href="profile.html" id="profile-link" style="display: none;">Profil</a></li>
-        <li><a href="business.html" id="business-link" class="active" style="display: none;">Votre Entreprise</a></li>
-        <li><a href="#" id="signup-link" class="modal-trigger">Inscription</a></li>
-        <li><a href="#" id="login-link" class="modal-trigger">Connexion</a></li>
-        <li><a href="admin.html" id="admin-link" style="display:none;">Admin</a></li>
-        <li><button id="logout-btn" class="btn btn-secondary" style="display:none;">Déconnexion</button></li>
-      </ul>
-    </nav>
-  </header>
 
-  <main class="container">
-    <section class="card" style="margin-top:1rem;">
-      <h2>Informations de l'entreprise</h2>
-      <div id="company-info">
-        <div class="spinner" id="company-spinner"></div>
-      </div>
-    </section>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Votre Entreprise - DeadEnd</title>
+		<link rel="icon" type="image/png" href="../../public/favi.png">
+		<link rel="stylesheet" href="css/styles.css">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Orbit&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+	</head>
 
-    <section class="card" style="margin-top:1rem;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
-        <h2>Vos offres d'emploi</h2>
-        <button class="btn btn-primary" id="create-ad-btn">Créer une offre</button>
-      </div>
-      <div id="job-postings-list">
-        <div class="spinner" id="jobs-spinner"></div>
-      </div>
-    </section>
+	<body>
+		<header>
+			<nav>
+				<a href="index.html" class="logo">dead<span class="acsent">end</span>.</a>
+				<button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle menu">
+					<span class="hamburger-line"></span>
+					<span class="hamburger-line"></span>
+					<span class="hamburger-line"></span>
+				</button>
+				<ul id="nav-menu">
+					<li><a href="companies.html" class="entreprise-nav-link">Entreprises</a></li>
+					<li><a href="about.html">À propos</a></li>
+					<li><a href="premium.html">Premium</a></li>
+					<li><a href="profile.html" id="profile-link" style="display: none;">Profil</a></li>
+					<li><a href="business.html" id="business-link" class="active" style="display: none;">Votre Entreprise</a></li>
+					<li><a href="#" id="signup-link" class="modal-trigger">Inscription</a></li>
+					<li><a href="#" id="login-link" class="modal-trigger">Connexion</a></li>
+					<li><a href="admin.html" id="admin-link" style="display:none;">Admin</a></li>
+					<li><button id="logout-btn" class="btn btn-secondary" style="display:none;">Déconnexion</button></li>
+				</ul>
+			</nav>
+		</header>
 
-    <!-- Job Details Modal -->
-    <div class="modal" id="job-detail-modal">
-      <div class="modal-content" style="max-width:800px;">
-        <span class="modal-close" data-modal="job-detail-modal">&times;</span>
-        <h2 id="job-modal-title">Détails de l'offre</h2>
-        <div id="job-modal-content"></div>
-        
-        <h3 style="margin-top:2rem;margin-bottom:1rem;">Candidatures reçues</h3>
-        <div id="job-applications-list">
-          <div class="spinner" id="job-apps-spinner"></div>
-        </div>
-      </div>
-    </div>
+		<main class="container">
+			<section class="card" style="margin-top:1rem;">
+				<h2>Informations de l'entreprise</h2>
+				<div id="company-info">
+					<div class="spinner" id="company-spinner"></div>
+				</div>
+			</section>
 
-    <!-- Create/Edit Job Modal -->
-    <div class="modal" id="create-job-modal">
-      <div class="modal-content" style="max-width:600px;">
-        <span class="modal-close" data-modal="create-job-modal">&times;</span>
-        <h2 id="create-job-title">Créer une offre d'emploi</h2>
-        <form id="create-job-form">
-          <div class="form-group">
-            <label for="job-title">Titre du poste</label>
-            <input type="text" id="job-title" required>
-          </div>
-          <div class="form-group">
-            <label for="job-short-desc">Description courte</label>
-            <input type="text" id="job-short-desc" maxlength="500" required>
-          </div>
-          <div class="form-group">
-            <label for="job-full-desc">Description complète</label>
-            <textarea id="job-full-desc" rows="6" required></textarea>
-          </div>
-          <div class="form-group">
-            <label for="job-location">Lieu</label>
-            <input type="text" id="job-location" required>
-          </div>
-          <div class="form-group">
-            <label for="job-wage">Salaire annuel (€)</label>
-            <input type="number" id="job-wage" min="0">
-          </div>
-          <div class="form-group">
-            <label for="job-working-time">Temps de travail</label>
-            <select id="job-working-time">
-              <option value="Temps plein">Temps plein</option>
-              <option value="Temps partiel">Temps partiel</option>
-              <option value="Freelance">Freelance</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="job-soft-skills">Soft skills (séparées par des virgules)</label>
-            <input type="text" id="job-soft-skills" placeholder="communication, travail d'équipe">
-          </div>
-          <div class="form-group">
-            <label for="job-hard-skills">Hard skills (séparées par des virgules)</label>
-            <input type="text" id="job-hard-skills" placeholder="JavaScript, React, Node.js">
-          </div>
-          <div class="form-actions">
-            <button type="button" class="btn btn-secondary" id="cancel-job-btn">Annuler</button>
-            <button type="submit" class="btn btn-primary">Publier l'offre</button>
-          </div>
-        </form>
-      </div>
-    </div>
-  </main>
+			<section class="card" style="margin-top:1rem;">
+				<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+					<h2>Vos offres d'emploi</h2>
+					<button class="btn btn-primary" id="create-ad-btn">Créer une offre</button>
+				</div>
+				<div id="job-postings-list">
+					<div class="spinner" id="jobs-spinner"></div>
+				</div>
+			</section>
 
-  <!-- Cookie Policy Modal -->
-  <div class="modal" id="cookie-modal">
-      <div class="modal-content">
-          <div class="cookie-content">
-              <p>🍪 <strong>Nous utilisons des cookies.</strong> Pas les bons, pas ceux au chocolat, mais les petits fichiers agaçants qui s'incrustent dans votre navigateur. Ils ne servent à rien d'utile, mais ils nous donnent l'illusion de faire comme les vrais sites. En continuant à utiliser <span class="orbit">dead<span class="acsent">end</span>.</span>, vous acceptez que votre vie privée prenne une petite claque… mais promis, on n'a pas le temps d'espionner qui que ce soit.</p>
-              <div class="cookie-actions">
-                  <button type="button" class="btn btn-primary" id="accept-cookies">J'accepte</button>
-                  <button type="button" class="btn btn-secondary" id="decline-cookies">Je refuse</button>
-              </div>
-          </div>
-      </div>
-  </div>
+			<!-- Job Details Modal -->
+			<div class="modal" id="job-detail-modal">
+				<div class="modal-content" style="max-width:800px;">
+					<span class="modal-close" data-modal="job-detail-modal">&times;</span>
+					<h2 id="job-modal-title">Détails de l'offre</h2>
+					<div id="job-modal-content"></div>
 
-  <footer>
-      <div class="footer-content">
-          <p>&copy; 2024 <span class="orbit">dead<span class="acsent">end</span>.</span> Tous droits réservés.</p>
-          <a href="admin.html" class="admin-link">Administration</a>
-      </div>
-  </footer>
+					<h3 style="margin-top:2rem;margin-bottom:1rem;">Candidatures reçues</h3>
+					<div id="job-applications-list">
+						<div class="spinner" id="job-apps-spinner"></div>
+					</div>
+				</div>
+			</div>
 
-  <script src="js/api.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/business.js"></script>
-</body>
+			<!-- Create/Edit Job Modal -->
+			<div class="modal" id="create-job-modal">
+				<div class="modal-content" style="max-width:600px;">
+					<span class="modal-close" data-modal="create-job-modal">&times;</span>
+					<h2 id="create-job-title">Créer une offre d'emploi</h2>
+					<form id="create-job-form">
+						<div class="form-group">
+							<label for="job-title">Titre du poste</label>
+							<input type="text" id="job-title" required>
+						</div>
+						<div class="form-group">
+							<label for="job-short-desc">Description courte</label>
+							<input type="text" id="job-short-desc" maxlength="500" required>
+						</div>
+						<div class="form-group">
+							<label for="job-full-desc">Description complète</label>
+							<textarea id="job-full-desc" rows="6" required></textarea>
+						</div>
+						<div class="form-group">
+							<label for="job-location">Lieu</label>
+							<input type="text" id="job-location" required>
+						</div>
+						<div class="form-group">
+							<label for="job-wage">Salaire annuel (€)</label>
+							<input type="number" id="job-wage" min="0">
+						</div>
+						<div class="form-group">
+							<label for="job-working-time">Temps de travail</label>
+							<select id="job-working-time">
+								<option value="Temps plein">Temps plein</option>
+								<option value="Temps partiel">Temps partiel</option>
+								<option value="Freelance">Freelance</option>
+							</select>
+						</div>
+						<div class="form-group">
+							<label for="job-soft-skills">Soft skills (séparées par des
+								virgules)</label>
+							<input type="text" id="job-soft-skills" placeholder="communication, travail d'équipe">
+						</div>
+						<div class="form-group">
+							<label for="job-hard-skills">Hard skills (séparées par des
+								virgules)</label>
+							<input type="text" id="job-hard-skills" placeholder="JavaScript, React, Node.js">
+						</div>
+						<div class="form-actions">
+							<button type="button" class="btn btn-secondary" id="cancel-job-btn">Annuler</button>
+							<button type="submit" class="btn btn-primary">Publier l'offre</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</main>
+
+		<!-- Cookie Policy Modal -->
+		<div class="modal" id="cookie-modal">
+			<div class="modal-content">
+				<div class="cookie-content">
+					<p>🍪 <strong>Nous utilisons des cookies.</strong>
+						Pas les bons, pas ceux au chocolat,
+						mais les petits fichiers agaçants qui s'incrustent dans votre navigateur. Ils ne
+						servent à rien d'utile, mais ils nous donnent l'illusion de faire comme les
+						vrais sites. En continuant à utiliser <span class="orbit">dead<span class="acsent">end</span>.</span>, vous acceptez que votre vie
+						privée prenne une petite claque… mais promis, on n'a pas le temps d'espionner
+						qui que ce soit.</p>
+					<div class="cookie-actions">
+						<button type="button" class="btn btn-primary" id="accept-cookies">J'accepte</button>
+						<button type="button" class="btn btn-secondary" id="decline-cookies">Je
+							refuse</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<footer>
+			<div class="footer-content">
+				<p>&copy; 2025 <span class="orbit">dead<span class="acsent">end</span>.</span>
+					Tous droits
+					réservés.</p>
+			</div>
+		</footer>
+
+		<script src="js/api.js"></script>
+		<script src="js/auth.js"></script>
+		<script src="js/hamburger.js"></script>
+		<script src="js/business.js"></script>
+	</body>
 </html>
